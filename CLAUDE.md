@@ -49,6 +49,10 @@ If they are not there, start a general subagent with its model set to Haiku or S
 
 ## Commands
 
+- Read `docs/guide.md` for the working syntax.
+- Try the built-in quiz with `cargo run -- demo`.
+- Run an interactive example with `cargo run -- run examples/shopping.vilok`.
+
 - Build with `cargo build --release`.
 - Check a script with `cargo run -- check examples/price.vilok`.
 - Run a script with `cargo run -- run examples/price.vilok`.

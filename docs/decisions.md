@@ -68,6 +68,13 @@ show moved
 - Why: These examples already have agreed wording.
 - What was ruled out: Treating the rest of the draft as approved. The first build's limits on numbers and names are temporary.
 
+### Interactive scripts, choices and repeats
+
+- Date: 2026-12-26
+- Decision: Sajid approved `show "Hello"`, `ask for text as name`, `ask for a number as age`, `if age is 18` with `otherwise` and `end if`, and `repeat 3 times` with `end repeat`.
+- Why: Programs should read like plain English and be easy to pick up.
+- What was ruled out: No decision was made on the other draft commands.
+
 ## Open questions
 
 - The full list of commands in version 1. A draft exists and is waiting for Sajid's approval: https://claude.ai/artifact/8jsLoR9ZGT3yhFmfWFFcMq

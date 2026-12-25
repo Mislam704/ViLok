@@ -1,36 +1,49 @@
 # ViLok
 
-ViLok is a small programming language for beginners and people who use AI to write code. This first build can store whole numbers and add them.
+[![Check ViLok](https://github.com/sazid63/ViLok/actions/workflows/check.yml/badge.svg)](https://github.com/sazid63/ViLok/actions/workflows/check.yml)
 
-## Try it
-
-Install Rust with Cargo. Open a terminal in this folder and check [the price example](examples/price.vilok).
-
-```sh
-cargo run -- check examples/price.vilok
-cargo run -- run examples/price.vilok
-```
-
-The first command checks every line without running the program. The second checks it and then runs it.
+Read your first program out loud. What will it do if you type 15?
 
 ```text
-set price to 20
-set price to price + 5
+show "What is 8 + 7?"
+ask for a number as answer
+if answer is 15
+    show "Correct!"
+otherwise
+    show "The answer is 15."
+end if
 ```
 
-The first line stores 20 under the name `price`. The second reads that value, adds 5 and stores 25 in its place. A successful run is silent. The values disappear when the program ends. Run `cargo test price_example` to verify the result.
+ViLok is an experimental programming language for beginners and people who use AI to write code. It checks the entire program before asking the first question. If something is wrong, it points to a line and suggests a fix.
 
-Try changing `to` on line 2 to `is` and checking again. ViLok will point to line 2 and suggest the correct wording.
+## Try the quiz
 
-## Limits of this build
+If you have the Windows preview package, extract the ZIP and double-click `Try-ViLok.cmd`. To run your own examples, open PowerShell in the extracted folder and type `.\vilok.exe run examples\shopping.vilok`.
 
-- Write one command per line. Leave spaces around `+`. Blank lines are fine.
-- Use names made of letters A to Z or a to z. Capitalization matters. The words `set`, `to` and `is` are reserved.
-- Use a whole number from 0 to 9223372036854775807 or a name you already set. You can add two such values per line. ViLok checks whether the sum fits when it runs.
-- Save the program as a UTF-8 text file ending in `.vilok`. The terminal command reads the file you select. Scripts cannot open files, use the internet or start other programs.
+To build from this repository, install [Rust](https://rustup.rs/), open a terminal in the repository folder and run these commands.
 
-These limits describe the prototype. The full command list and the GPL version are still open.
+```sh
+cargo run -- demo
+cargo run -- check examples/shopping.vilok
+cargo run -- run examples/shopping.vilok
+```
+
+The first command runs the quiz. The second checks the shopping program without running it. The third asks your name and how many items you have. Try two items at 10 and 15 dollars. You should see a total of 25.
+
+## Make it yours
+
+Open [quiz.vilok](examples/quiz.vilok) in a text editor. Change the question, the correct answer and the hint. Save it, then run `cargo run -- run examples/quiz.vilok`. The built-in demo stays the same until you rebuild it.
+
+- [One-page guide](docs/guide.md) for people and AI assistants
+- [Adding two prices](examples/price.vilok) and [adding a basket of prices](examples/shopping.vilok)
+- [Project state](docs/state.md) and [design decisions](docs/decisions.md)
+
+## Safety and scope
+
+This preview runs terminal scripts. Scripts can read your answers and display them. Keep passwords and other secrets out of prompts. The runner reads the program file you select. Scripts have no file, network, shell or window commands. File permissions and simple desktop windows are planned.
 
 ## Build and test
 
-Run `cargo build --release` to create `target/release/vilok` (`vilok.exe` on Windows). Run `cargo test` to test the engine and terminal commands.
+Run `cargo build --release --locked` to create `target/release/vilok` (`vilok.exe` on Windows). Run `cargo test --locked` for the tests. GitHub also checks formatting, Clippy warnings and release builds on Windows, macOS and Linux.
+
+The project plans to use the GPL. The version is still undecided.

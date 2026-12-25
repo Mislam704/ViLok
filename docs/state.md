@@ -2,35 +2,29 @@
 
 Last updated: 2026-12-26
 
-Claude, update this file whenever the state changes, by replacing old facts instead of adding a log.
+Replace old facts when the project changes.
 
-## Done
+## Working now
 
-- The design interview is finished, and the original 20 decisions are recorded in `docs/decisions.md`.
-- The version 1 command list is drafted with four example programs (move pictures out of Downloads, shopping list, tip calculator window, save today's weather): https://claude.ai/artifact/8jsLoR9ZGT3yhFmfWFFcMq
-- A guide to paste into AI chats is drafted. It was tested with Haiku and Sonnet. At first, 9 of 12 programs were worded correctly. After a fix, 5 of 5 from Haiku were. This checked wording only, and no program was run.
-- Sajid approved starting with the confirmed `set` examples. The Rust engine checks and runs [the price example](../examples/price.vilok). Tests verify that it ends with 25. There is no display command yet.
-- The terminal reads the selected source file. Scripts have no file or internet commands. The permission system is still to come.
-- See [README.md](../README.md) for commands and temporary limits. The local Git repository points to GitHub. No changes have been pushed.
+- ViLok 0.2.0 is a terminal preview written in Rust. The source and project harness are on GitHub on main.
+- Programs store text and whole numbers, add two numbers, show results, ask questions, choose between two paths and repeat steps.
+- The checker examines all paths before a program runs. Wrong number answers get another try. The runner stops on overflow or closed input.
+- See [the current guide](guide.md), [the quiz](../examples/quiz.vilok) and [the shopping total](../examples/shopping.vilok). These examples run. The older Claude draft covers more features.
+- The 17 tests cover the engine and terminal. GitHub Actions runs the checks on Windows, macOS and Linux.
+- Scripts cannot access files, websites, secrets or the shell. Only the runner reads the program selected by the user.
 
 ## Waiting on Sajid
 
-- Whether the wording in the example programs is right.
-- Two choices in the draft are unconfirmed:
-  - three file permissions (reading, adding, removing) instead of "allow moving files"
-  - `if kind of photo is "picture"` instead of "if the file is a picture"
+- The remaining version 1 wording, including permissions, file types and windows. The original [command draft](https://claude.ai/artifact/8jsLoR9ZGT3yhFmfWFFcMq) and four proposed programs are separate from this preview. The original draft files were stored in the Claude project under vilok-v1.
+- Whether file permissions should separate reading, adding and removing, and whether the wording should be `if kind of photo is "picture"`.
 - Which GPL version to use.
-- The remaining draft wording can change.
 
 ## Next
 
-- Bring the draft guide and examples into this folder for review. Confirm the next command with Sajid before adding it.
-- Build and test permission checks before introducing any file or internet commands. The order of later features is still open.
+- Try the quiz and shopping program with first-time users. Check whether they can change the question and fix a mistake using the error message.
+- Confirm the next commands with Sajid. More arithmetic and lists would help build useful scripts.
+- Build and test permission checks before enabling any script access to files or the internet. Simple windows are still planned.
 
-## Known problem
+## Current limits
 
-- The guide is about 1,100 words, which is nearer two pages than the one-page goal.
-
-## Where things are
-
-- The draft guide (`guide.md`) and the four draft `.vilok` files are in the ViLok project's files on claude.ai under `vilok-v1`. They are not in this folder or on GitHub.
+The number range, name rules, depth of 32 blocks and one million steps are temporary implementation limits. There are no decimals, lists, reusable functions, file commands or windows yet.
