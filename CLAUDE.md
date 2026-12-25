@@ -16,7 +16,8 @@ GitHub repository: https://github.com/sazid63/ViLok
 @docs/state.md
 
 - Read `docs/decisions.md` before any design or build work.
-- Never treat an open question as settled. Ask Sajid.
+- Compare [working syntax](docs/guide.md) and the [current specification](docs/specification.md) with the [approved 0.3 plan](docs/design/build-0.3.md) before proposing wording.
+- Check [remaining questions](docs/design/decisions-needed.md). Ask Sajid about unresolved choices unless he has delegated that specific decision.
 - Once Sajid makes a decision, record it in `docs/decisions.md`.
 - When the state changes, update `docs/state.md`.
 
@@ -46,15 +47,15 @@ If they are not there, start a general subagent with its model set to Haiku or S
 - If something would weaken security, tell Sajid before doing it.
 - Keep Windows, macOS and Linux in mind. The local project folder is on Windows, but ViLok is meant for all three.
 - Never commit secrets such as passwords, tokens or keys.
-- Once there are tests, run them before saying that work is done.
+- Follow [the contributor checks](CONTRIBUTING.md#check-and-share). Report the branch, base commit, actual results and next step.
 
 ## Commands
 
 - Read `docs/guide.md` for the working syntax.
 - Try the built-in quiz with `cargo run -- demo`.
 - Run an interactive example with `cargo run -- run examples/shopping.vilok`.
-
-- Build with `cargo build --release`.
+- Build with `cargo build --release --locked`.
 - Check a script with `cargo run -- check examples/price.vilok`.
 - Run a script with `cargo run -- run examples/price.vilok`.
-- Test with `cargo test`. Also run `cargo fmt --check` and `cargo clippy --all-targets -- -D warnings`.
+- Test with `cargo test --locked`. Also run `cargo fmt --check` and `cargo clippy --locked --all-targets -- -D warnings`.
+- For website, playground or shared engine work, run the [browser checks](CONTRIBUTING.md#browser-checks).

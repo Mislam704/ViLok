@@ -6,7 +6,7 @@ Use this checklist before cutting any future ViLok release. **Do not create tags
 
 ## 1. Version & Scope
 - [ ] Confirm `version` in `Cargo.toml`, `editors/vscode/package.json`, and `docs/state.md` match.
-- [ ] Confirm license decision with Sajid (currently undecided GPL version).
+- [ ] Verify that the license text, Cargo metadata, README and release packages match [the recorded GPL-3.0-or-later choice](decisions.md#project-license).
 - [ ] Confirm no unapproved syntax or permission changes were merged.
 
 ## 2. Code Quality & Tests

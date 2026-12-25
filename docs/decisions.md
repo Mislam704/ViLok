@@ -39,7 +39,7 @@ Sajid made the original 20 decisions on 2026-12-25. The write-up is at https://c
 
 - **Engine:** ViLok has its own engine (an interpreter, the program that reads and runs ViLok code), shipped as one download for Windows, macOS and Linux. Every file or internet request goes through its permission check.
 - **Engine language:** Rust. ViLok stays its own language and users never see Rust.
-- **Running programs in version 1:** from the terminal with any editor (`vilok run tidy.vilok` was the example). There is no ViLok app or VS Code add-on yet.
+- **Running programs in version 1:** from the terminal with any editor (`vilok run tidy.vilok` was the example). The optional [editor extension](../editors/vscode/README.md) and [browser playground](../playground/README.md) are also available in the repository.
 - **Teaching AI:** AI learns ViLok from a one-page guide plus a check command it can run to find and fix its own mistakes. The language must stay small enough for one page.
 - **Licence:** GPL. Others can reuse ViLok, but anyone who gives out a changed version must share its code.
 
@@ -110,12 +110,19 @@ show moved
 - Why: Moving and deleting have different consequences. Users can work on external drives without giving scripts access to unrelated folders.
 - What was ruled out: Merging moves and deletes into “removing”, silent overwrites and approval through scripted input. [The permission flow](design/permission-language.md) must be tested before file commands are enabled.
 
+### Project license
+
+- Date: 2026-12-26
+- Decision: The repository owner recorded `GPL-3.0-or-later` for ViLok in [issue #8](https://github.com/sazid63/ViLok/issues/8#issuecomment-8074646840). Programs written in ViLok belong to their authors.
+- Why: This settles the version of the original GPL choice and distinguishes ViLok from the programs people create with it.
+- What remains: Add the matching license text and Cargo metadata before release. This entry records the choice only.
+
 ## Open questions
 
 - The full list of commands in version 1. A draft exists and is waiting for Sajid's approval: https://claude.ai/artifact/8jsLoR9ZGT3yhFmfWFFcMq
 - The remaining permission details include saved grants, deletion recovery, websites and secrets.
 - How a program describes a window and its buttons. A draft exists and is waiting for Sajid's approval.
-- Which GPL version to use
+- Questions 10, 11 and 13–15 in [decisions needed](design/decisions-needed.md) cover lists, failure handling, file types, secrets and window wording.
 
 ## Weak spots to watch
 

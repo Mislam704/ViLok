@@ -41,6 +41,7 @@ Open [quiz.vilok](examples/quiz.vilok) in a text editor. Change the question, th
 - [One-page guide](docs/guide.md) for people and AI assistants
 - [Adding two prices](examples/price.vilok) and [adding a basket of prices](examples/shopping.vilok)
 - [Project state](docs/state.md) and [design decisions](docs/decisions.md)
+- [Browser playground](playground/README.md), [local website](website/README.md) and [experimental editor support](editors/vscode/README.md)
 
 ## Safety and scope
 
@@ -50,4 +51,6 @@ This preview runs terminal scripts. Scripts can read your answers and display th
 
 Run `cargo build --release --locked` to create `target/release/vilok` (`vilok.exe` on Windows). Run `cargo test --locked` for the tests. GitHub also checks formatting, Clippy warnings and release builds on Windows, macOS and Linux.
 
-The project plans to use the GPL. The version is still undecided.
+## License
+
+The project owner chose [GPL-3.0-or-later for ViLok](docs/decisions.md#project-license). Programs you write in ViLok belong to you. The license file and Cargo metadata are still pending.

@@ -28,6 +28,9 @@ For an existing checkout, check `git status -sb` first. Begin new work from up-t
 | src/engine.rs | Running checked programs and handling input |
 | src/engine/tests.rs and tests/cli.rs | Engine and terminal tests |
 | examples and docs/guide.md | Programs beginners can run |
+| src/lib.rs and src/wasm.rs | Shared engine and WebAssembly entry points |
+| playground/ and website/ | Browser editor, worker, lessons and static portal |
+| editors/vscode/ and scripts/ | Editor support and packaging tools |
 
 ## Check and share
 
@@ -40,6 +43,20 @@ cargo run -- check examples/shopping.vilok
 ```
 
 Run your changed example and include the result. Commit only related files. Push your branch with `git push -u origin HEAD` and open a pull request to `sazid63/ViLok` on main. Add `Closes #123` with the real number if the PR finishes the issue. Move to **In review** when ready. Review feedback and the three platform checks before merging. Mark **Done** after the fix lands.
+
+## Browser checks
+
+For shared engine, playground or website changes, run these commands from the repository root with Node.js and the Rust `wasm32-unknown-unknown` target available. The website includes content from Markdown, including the state and decision pages.
+
+```sh
+cargo rustc --lib --crate-type cdylib --target wasm32-unknown-unknown --release --locked
+node playground/build.mjs
+node playground/tests/playground.test.mjs
+node website/build.mjs
+node website/tests/website.test.mjs
+```
+
+For interactive changes, use `node website/server.mjs` to open a local preview at [localhost](http://127.0.0.1:4174/). Try the affected flow in a browser. For example, load the quiz, supply `15` in **Input lines**, check it without running and then run it. Report the browser and what you saw separately from automated results. Keep generated output out of Git.
 
 ## Hand off without losing progress
 
@@ -54,9 +71,18 @@ Open questions or blockers
 Next concrete step and file
 ```
 
+If you cannot push, commit related files locally, including new tests and examples. Record the base with `git merge-base HEAD origin/main` if that ref is current, and the head with `git rev-parse HEAD`. Otherwise identify the exact starting commit from the checkout. Replace `BASE_SHA` below with that starting hash.
+
+```sh
+git diff --check BASE_SHA HEAD
+git diff --binary --output=../vilok-change.patch BASE_SHA HEAD
+```
+
+Choose a fresh output filename. In a separate clean checkout of the base, run `git apply --check` with the patch path. Apply it there and rerun the relevant tests if possible. Share the actual patch and results with the maintainer. For combined patches, name any component patches they replace so the next contributor applies the changes only once.
+
 ## Work with an AI assistant
 
-Use [AGENTS.md](AGENTS.md) for shared instructions. Claude Code starts from CLAUDE.md and Copilot has .github/copilot-instructions.md. Give Codex and OpenCode the same checkout. For Google AI Studio or any chat without repository access, provide the relevant public files, issue and last handoff. Paste this prompt.
+Use [AGENTS.md](AGENTS.md) for shared instructions. See [Claude](CLAUDE.md), [Copilot](.github/copilot-instructions.md) and [Gemini or Antigravity](GEMINI.md) for tool-specific notes. Give concurrent sessions separate worktrees. For Google AI Studio or any chat without repository access, provide the relevant public files, issue and last handoff. Paste this prompt.
 
 > Work on ViLok issue #__ at commit __. Read AGENTS.md and the linked guides. Summarize the latest handoff, then address only that issue. If you cannot edit the checkout, return a patch and test commands. List checks actually run, remaining risks and the next step. Leave language and security decisions to Sajid.
 

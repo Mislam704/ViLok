@@ -1,8 +1,6 @@
 # Current state
 
-Last updated: 2026-12-26
-
-Replace old facts when the project changes.
+Last checked against main at `8c93f92` on 2026-12-26. Replace old facts when the project changes.
 
 ## Shared work
 
@@ -11,12 +9,12 @@ Use the [ViLok board](https://github.com/users/sazid63/projects/2/views/1) and l
 ## Working now
 
 - ViLok 0.2.0 is a terminal preview written in Rust. The source and project harness are on GitHub on main.
-- Programs store text and whole numbers, add two numbers, show results, ask questions, choose between two paths and repeat steps.
+- Programs store text and non-negative whole numbers, add two numbers, show results, ask questions, compare for equality and repeat steps.
 - The checker examines all paths before a program runs. Wrong number answers get another try. The runner stops on overflow or closed input.
 - See [the current guide](guide.md), [the quiz](../examples/quiz.vilok) and [the shopping total](../examples/shopping.vilok). These examples run. The older Claude draft covers more features.
-- [PR #9](https://github.com/sazid63/ViLok/pull/9) added guidance for curly quotes. [PR #10](https://github.com/sazid63/ViLok/pull/10) improved command help, added a quiz exercise and tested nested blocks.
-- [PR #14](https://github.com/sazid63/ViLok/pull/14) made errors name the right word for common slips such as `Show`, `else` and a bare `end`.
-- The merged suite has 26 tests (20 engine and 6 terminal). GitHub Actions runs the checks on Windows, macOS and Linux.
+- The [playground](../playground/README.md) runs the same Rust interpreter as WebAssembly in a worker. Enter answers in **Input lines** before pressing Run. The browser caps output at 256 KiB.
+- The [website](../website/README.md) builds locally with the playground embedded. The [installation guide](installation.md) covers Windows and Unix packaging. The [experimental editor extension](../editors/vscode/README.md) includes highlighting and 12 snippets. A merged build does not establish that a release or live site has been published.
+- The merged Rust suite has 26 tests (20 engine and 6 terminal). GitHub Actions checks Rust on Windows, macOS and Linux. Run the [browser checks](../CONTRIBUTING.md#browser-checks) separately.
 - [specification.md](specification.md) describes exactly what 0.2.0 does. Proposals for the rest of the language are in [design/](design/README.md).
 - Scripts cannot access files, websites, secrets or the shell. Only the runner reads the program selected by the user.
 
@@ -24,19 +22,26 @@ Use the [ViLok board](https://github.com/users/sazid63/projects/2/views/1) and l
 
 - The remaining version 1 wording, including site and secret permissions, file types and windows. The original [command draft](https://claude.ai/artifact/8jsLoR9ZGT3yhFmfWFFcMq) and four proposed programs are separate from this preview. The original draft files were stored in the Claude project under vilok-v1.
 - Whether the file type check should be `if kind of photo is "picture"`.
-- Which GPL version to use.
 - Language questions 10, 11 and 13 to 15 in [decisions-needed.md](design/decisions-needed.md). Questions 1 to 7 are for 0.3. Questions 8 and 9 are [decided for later](design/arithmetic.md).
 
 ## Work outside main
 
-- Copilot reported a starter kit on its session-local branch `work/starter-kit` at `3505722`, based on `0a3ac56`. Recover the patch, review it and retest against current main before counting those examples or tests as shipped.
-- Copilot also received a follow-up on diagnostics, reliability, integration tests and an AI quickstart. Check its latest handoff before editing those areas. A session-local commit is not a GitHub branch.
+Check [open PRs](https://github.com/sazid63/ViLok/pulls) and the latest session handoff before starting overlapping work.
+
+| Work | Reported base | Reported local head |
+| --- | --- | --- |
+| Starter kit, three examples, first steps and example tests | `0a3ac56` | `3505722` on `work/starter-kit` |
+| Diagnostics, reading tracker, AI quickstart and tests | `2a0afd7` | `0b723b9` on `work/ai-learning-improvements` |
+
+Copilot reported 50 passing tests in a combined Linux checkout. This includes unmerged work. Check for a newer combined patch before recovering the two components. Apply only one version of each change, then retest in a clean checkout. Verify the new guides and examples are tracked.
+
+Website and playground QA has a separate worktree on `work/website-quality-and-polish`. Check its status before editing those areas. A static build does not verify an interactive browser session.
 
 ## Next
 
+- Review pending engine patches before implementing the [approved 0.3 plan](design/build-0.3.md). Start with names and notes, then arithmetic and brackets, text joining with `with`, then comparisons and conditions. Update the guide and tests as each part lands.
 - Measure the [input budget test profile](design/input-limits.md) before choosing runner defaults. No fixed language-wide input size was adopted.
-
-- Build 0.3 from [build-0.3.md](design/build-0.3.md), in its four suggested pull requests. The wording is approved.
+- Before release, add the license text and Cargo metadata for the [recorded license choice](decisions.md#project-license). Follow the [release checklist](release-checklist.md).
 - Try the quiz and shopping program with first-time users. Check whether they can change the question and fix a mistake using the error message.
 - Settle decimal storage and formatting before implementing division after 0.3. Lists are still a proposal.
 - Build and test the [five file permissions](design/permission-language.md) from question 12 before enabling file commands. Internet access also needs separate checks. Simple windows are still planned.

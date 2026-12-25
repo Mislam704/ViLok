@@ -3,6 +3,7 @@
 Find the right guide for what you are doing.
 
 ## Beginners
+- [Browser playground](../playground/README.md) — run the Rust interpreter locally in a browser using WebAssembly.
 - [One-page language guide](guide.md) — learn all current ViLok commands on one page.
 - [Installation guide](installation.md) — download or build ViLok on Windows, macOS, and Linux.
 - [Troubleshooting](troubleshooting.md) — plain-English fixes for common mistakes and errors.
@@ -23,6 +24,8 @@ Find the right guide for what you are doing.
 - [Design documents](design/README.md) — proposals for the rest of the language and the [decisions needed](design/decisions-needed.md).
 
 ## Contributors and release maintainers
+- [Developer portal](../website/README.md) — generate the static website and preview the embedded playground.
+- [Approved 0.3 build plan](design/build-0.3.md) — planned grammar and implementation order.
 - [Contributor guide](../CONTRIBUTING.md) — local setup, checks, and pull request workflow.
 - [Release checklist](release-checklist.md) — metrics, security review, packaging, and release notes template.
 - [AI contributor rules](../AGENTS.md) — shared workflow for coding assistants.
