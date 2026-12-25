@@ -12,6 +12,7 @@ GitHub repository: https://github.com/sazid63/ViLok
 
 `docs/state.md` says what is done, what is waiting on Sajid and what comes next. `docs/decisions.md` has the decisions, the open questions and the weak spots to watch.
 
+@AGENTS.md
 @docs/state.md
 
 - Read `docs/decisions.md` before any design or build work.

@@ -1,0 +1,1 @@
+Read [AGENTS.md](../AGENTS.md) and [CONTRIBUTING.md](../CONTRIBUTING.md) before editing. Follow the linked issue and its latest handoff. Keep ViLok beginner-friendly and cross-platform. Run the Rust checks and report the result. Leave open design and permission questions for Sajid. End with a handoff for the next contributor.

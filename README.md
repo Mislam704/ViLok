@@ -16,6 +16,10 @@ end if
 
 ViLok is an experimental programming language for beginners and people who use AI to write code. It checks the entire program before asking the first question. If something is wrong, it points to a line and suggests a fix.
 
+## Join the project
+
+[Pick a task on the board](https://github.com/users/sazid63/projects/2/views/1) · [First issues](https://github.com/sazid63/ViLok/labels/good%20first%20issue) · [Contributor guide](CONTRIBUTING.md) · [AI instructions](AGENTS.md)
+
 ## Try the quiz
 
 If you have the Windows preview package, extract the ZIP and double-click `Try-ViLok.cmd`. To run your own examples, open PowerShell in the extracted folder and type `.\vilok.exe run examples\shopping.vilok`.

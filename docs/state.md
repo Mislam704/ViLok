@@ -4,6 +4,10 @@ Last updated: 2026-12-26
 
 Replace old facts when the project changes.
 
+## Shared work
+
+Use the [ViLok board](https://github.com/users/sazid63/projects/2/views/1) and linked issues for current assignments and handoffs. Follow [CONTRIBUTING.md](../CONTRIBUTING.md) and [AGENTS.md](../AGENTS.md). The latest issue comment and pull request track ongoing work.
+
 ## Working now
 
 - ViLok 0.2.0 is a terminal preview written in Rust. The source and project harness are on GitHub on main.
