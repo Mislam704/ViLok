@@ -1,4 +1,4 @@
-mod engine;
+use vilok::engine;
 
 use std::{env, fs, io, path::Path, process::ExitCode};
 
