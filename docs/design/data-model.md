@@ -33,7 +33,7 @@ Stored as an exact decimal, not floating point, so `0.1 + 0.2` is `0.3` and mone
 | Create | `set color to "blue"`, `ask for text as name` |
 | Display | Without quotes |
 | Compare | `is` and `is not` only, exact and case-sensitive |
-| Operations | `show "Total:" with total` for display. No `+` on text |
+| Operations | `with` joins values into new text with one space: `show "Total:" with total`, `set label to "Hi" with name`. No `+` on text |
 | Errors | `+` on text, `is more than` on text, a `"` inside text |
 
 A way to put a quote inside text (for example `""` inside quotes) can wait.

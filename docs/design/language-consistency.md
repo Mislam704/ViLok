@@ -30,7 +30,7 @@ These four rules predict almost every proposal well. The test below asks: given 
 2. **Capitals split names.** `set Price to 5` then `show price` fails with "might have no value". Commands must be lowercase but names need not be. Recommend lowercase-only names, so there's one spelling of every name.
 3. **`add` means two things.** `+` adds numbers and `add` would add list items. Keep `add` for lists only, and have the checker answer `add 5 to total` with the `set` form. The alternative, `put "milk" in basket`, avoids the clash but reads less naturally.
 4. **`and` would mean two things.** Conditions use `and` (`age is at least 13 and age is at most 19`) and task inputs use it too (`using price and rate`). This is safe only because a task can't be used inside `if`. Keep that rule, or switch task inputs to commas.
-5. **No way to show a label with a value.** Every example spends two `show` lines on "Total" and the number. `+` can't join them because mixing text and numbers is an error (**decided**). Recommend `show "Total:" with total`. `and` was suggested in the beginner review but now clashes with logic.
+5. **No way to show a label with a value.** Every example spends two `show` lines on "Total" and the number. `+` can't join them because mixing text and numbers is an error (**decided**). Recommend `with`, which joins values into text with one space: `show "Total:" with total`, and also in `set`. It's explicit, so it doesn't break the no-mixing rule. `and` was suggested in the beginner review but now clashes with logic.
 6. **Articles in the sketch.** The decided sketch says `move the file to "Pictures"` and `if the file is a picture`, but `for each file` names it `file`. AI assistants will mix `file` and `the file`. Recommend never using "the" before a name: `move file to "Pictures"`. The sketch is marked "not final wording", so this doesn't change a decision.
 7. **`is a picture` is a new kind of check.** It needs type words (`picture`, `document`). `if kind of file is "picture"` reuses the existing `is` with text and needs only one new value phrase, `kind of`. This matches the open question in state.md.
 8. **`of` should be the only way to reach a part of a value.** `count of basket`, `kind of file`, `name of person` (records, later). One joining word for "part of" keeps AI output predictable.
@@ -60,7 +60,7 @@ From the grammar alone (no model tests were run): Python habits (`=`, `print`, `
 
 1. Reserve all command and joining words.
 2. Lowercase-only names, with `_` allowed between letters (`add_tax`).
-3. `show ... with ...` for one label and one value.
+3. `with` to join a label and a value into text.
 4. Drop "the" from the sketch wording.
 5. `kind of file is "picture"` for file types.
 6. Keep `of` as the only "part of" word.
