@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ViLok Playground</title>
+  <meta name="description" content="Write, check, and run ViLok programs directly in your browser using the real Rust interpreter compiled to WebAssembly.">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">VL</span>
+      <div>
+        <span class="brand-name">ViLok</span>
+        <span class="brand-sub">Playground</span>
+      </div>
+    </div>
+
+    <div class="toolbar-center">
+      <label class="sr-only" for="exampleSelect">Load example</label>
+      <select id="exampleSelect" class="select" aria-label="Load example"></select>
+      <div class="run-controls" role="group" aria-label="Execution controls">
+        <button id="checkBtn" class="btn btn-secondary" type="button" title="Check program without running (F8)">Check</button>
+        <button id="runBtn" class="btn btn-primary" type="button" title="Check and run program (Ctrl+Enter)">Run</button>
+        <button id="stopBtn" class="btn btn-danger" type="button" disabled title="Stop running program (Esc)">Stop</button>
+      </div>
+    </div>
+
+    <div class="toolbar-right">
+      <button id="themeBtn" class="btn btn-ghost" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">Theme</button>
+      <button id="settingsBtn" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="settingsPanel">Settings</button>
+      <a class="btn btn-ghost" href="https://github.com/sazid63/ViLok" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+
+  <div id="settingsPanel" class="settings-panel" hidden role="region" aria-label="Playground settings">
+    <div class="settings-row">
+      <label for="fontSizeRange">Editor font size: <span id="fontSizeValue">14px</span></label>
+      <input id="fontSizeRange" type="range" min="12" max="22" step="1" value="14">
+    </div>
+    <div class="settings-row">
+      <label class="checkbox-label">
+        <input id="autosaveToggle" type="checkbox" checked>
+        Save draft code in this browser (never saves terminal input)
+      </label>
+    </div>
+    <div class="settings-actions">
+      <button id="clearDraftBtn" class="btn btn-secondary btn-sm" type="button">Delete saved draft</button>
+      <button id="clearProgressBtn" class="btn btn-secondary btn-sm" type="button">Clear lesson progress</button>
+    </div>
+    <p class="settings-note">Runs locally via WebAssembly. Your programs never leave your device.</p>
+  </div>
+
+  <nav class="mobile-tabs" aria-label="Workspace view">
+    <button class="tab-btn active" type="button" data-mobile-pane="editor">Editor</button>
+    <button class="tab-btn" type="button" data-mobile-pane="output">Output</button>
+    <button class="tab-btn" type="button" data-mobile-pane="resources">Learn &amp; Examples</button>
+  </nav>
+
+  <main class="workspace" id="workspace" data-mobile-pane="editor">
+    <section class="pane pane-editor" aria-label="Code editor">
+      <div class="pane-header">
+        <span class="pane-title">program.vilok</span>
+        <div class="pane-actions">
+          <button id="findBtn" class="btn btn-ghost btn-sm" type="button" aria-expanded="false" aria-controls="findBar">Find</button>
+          <button id="copyCodeBtn" class="btn btn-ghost btn-sm" type="button">Copy</button>
+          <button id="downloadBtn" class="btn btn-ghost btn-sm" type="button">Download</button>
+          <button id="resetExampleBtn" class="btn btn-ghost btn-sm" type="button">Reset</button>
+          <button id="clearEditorBtn" class="btn btn-ghost btn-sm" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div id="findBar" class="find-bar" hidden>
+        <label class="sr-only" for="findInput">Find text in code</label>
+        <input id="findInput" type="search" placeholder="Find in code..." autocomplete="off">
+        <button id="findNextBtn" class="btn btn-secondary btn-sm" type="button">Next</button>
+        <span id="findStatus" class="find-status" aria-live="polite"></span>
+        <button id="findCloseBtn" class="btn btn-ghost btn-sm" type="button" aria-label="Close find bar">Close</button>
+      </div>
+
+      <div class="editor-shell">
+        <div id="gutter" class="gutter" aria-hidden="true"></div>
+        <div class="editor-stage">
+          <pre id="highlightLayer" class="highlight-layer" aria-hidden="true"><code id="highlightCode"></code></pre>
+          <textarea
+            id="codeEditor"
+            class="code-editor"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            aria-label="ViLok code editor"
+            wrap="off"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="pane-footer">
+        <span id="cursorStatus">Ln 1, Col 1</span>
+        <span id="engineStatus" class="status-badge" aria-live="polite">Loading WebAssembly…</span>
+      </div>
+    </section>
+
+    <section class="pane pane-output" aria-label="Output terminal">
+      <div class="pane-header">
+        <span class="pane-title">Output</span>
+        <div class="pane-actions">
+          <button id="copyOutputBtn" class="btn btn-ghost btn-sm" type="button">Copy</button>
+          <button id="clearOutputBtn" class="btn btn-ghost btn-sm" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div id="terminal" class="terminal" role="log" aria-live="polite" aria-label="Program output"></div>
+
+      <div class="input-panel">
+        <div class="input-header">
+          <label for="inputLines">Input lines (one answer per line for <code>ask</code>)</label>
+          <span class="input-hint">Passed upfront to WebAssembly</span>
+        </div>
+        <textarea
+          id="inputLines"
+          class="input-lines"
+          rows="3"
+          spellcheck="false"
+          placeholder="Example: 15"
+        ></textarea>
+      </div>
+    </section>
+
+    <aside class="pane pane-resources" aria-label="Learning resources and examples">
+      <div class="resource-tabs" role="tablist" aria-label="Resource sections">
+        <button class="rtab active" role="tab" aria-selected="true" aria-controls="panelLearn" id="tabLearn" type="button">Learn (10)</button>
+        <button class="rtab" role="tab" aria-selected="false" aria-controls="panelGallery" id="tabGallery" type="button">Examples</button>
+        <button class="rtab" role="tab" aria-selected="false" aria-controls="panelAi" id="tabAi" type="button">AI Prompt</button>
+      </div>
+
+      <div id="panelLearn" class="resource-panel" role="tabpanel" aria-labelledby="tabLearn"></div>
+      <div id="panelGallery" class="resource-panel" role="tabpanel" aria-labelledby="tabGallery" hidden></div>
+      <div id="panelAi" class="resource-panel" role="tabpanel" aria-labelledby="tabAi" hidden></div>
+    </aside>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
