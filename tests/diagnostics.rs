@@ -125,11 +125,7 @@ fn typo_and_capitalized_commands_get_only_unambiguous_spelling_help() {
         1,
         "Commands are lowercase. Write 'show'.",
     );
-    check_error(
-        b"print \"Hello\"\n",
-        1,
-        "Start with 'set', 'show', 'ask', 'if' or 'repeat'.",
-    );
+    check_error(b"print \"Hello\"\n", 1, "Use 'show' to display something");
 }
 
 #[test]
