@@ -11,6 +11,7 @@ Find the right guide for what you are doing.
 - [One-page language guide](guide.md) — compact enough to paste into any AI prompt.
 - [Troubleshooting](troubleshooting.md) — exact error messages and fixes for `vilok check`.
 - [VS Code / Antigravity / Cursor extension](../editors/vscode/README.md) — syntax highlighting and 12 snippets.
+- [AI generation rules](design/ai-generation-rules.md) — common AI mistakes, a prompt template and evaluation tasks.
 
 ## Experienced programmers
 - [Design decisions](decisions.md) — agreed language philosophy, safety model, and open questions.
@@ -18,6 +19,8 @@ Find the right guide for what you are doing.
 - [Developer experience audit](developer-experience-audit.md) — friction review across five user groups.
 - [Beginner review](beginner-review.md) — Claude's review of syntax friction for first-timers.
 - [Language proposals](language-proposals.md) — draft ideas awaiting Sajid's decisions.
+- [Specification](specification.md) — exactly what ViLok 0.2.0 does, with a grammar.
+- [Design documents](design/README.md) — proposals for the rest of the language and the [decisions needed](design/decisions-needed.md).
 
 ## Contributors and release maintainers
 - [Contributor guide](../CONTRIBUTING.md) — local setup, checks, and pull request workflow.

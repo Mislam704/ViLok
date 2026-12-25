@@ -35,7 +35,7 @@ H = high, M = medium, L = low. "Build" is implementation cost, "Risk" is securit
 
 ## Version 1, in build order
 
-1. **Small language fixes (0.3).** Comparison words, `and`/`or`, `- * /` with the bracket rule, negative numbers, `with`, `note`, name rules. All are parser and engine changes with no new dependencies, and they unblock most beginner programs.
+1. **Small language fixes (0.3).** Comparison words, `and`/`or`, `-` and `*` with the bracket rule (`/` waits for decimals), negative numbers, `with`, `note`, name rules. All are parser and engine changes with no new dependencies, and they unblock most beginner programs.
 2. **Lists (0.4).** `an empty list`, `add`, `remove`, `for each`, `count of`.
 3. **Failures (0.4).** `try` / `otherwise` and the four-line run-time messages.
 4. **Permissions, then files (0.5).** The checker and approval screen first, with file commands switched on only after their tests pass (issue #7).
