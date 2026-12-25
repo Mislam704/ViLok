@@ -14,7 +14,8 @@ Use the [ViLok board](https://github.com/users/sazid63/projects/2/views/1) and l
 - Programs store text and whole numbers, add two numbers, show results, ask questions, choose between two paths and repeat steps.
 - The checker examines all paths before a program runs. Wrong number answers get another try. The runner stops on overflow or closed input.
 - See [the current guide](guide.md), [the quiz](../examples/quiz.vilok) and [the shopping total](../examples/shopping.vilok). These examples run. The older Claude draft covers more features.
-- The 17 tests cover the engine and terminal. GitHub Actions runs the checks on Windows, macOS and Linux.
+- [PR #9](https://github.com/sazid63/ViLok/pull/9) added guidance for curly quotes. [PR #10](https://github.com/sazid63/ViLok/pull/10) improved command help, added a quiz exercise and tested nested blocks.
+- The merged suite has 25 tests (19 engine and 6 terminal). GitHub Actions runs the checks on Windows, macOS and Linux.
 - Scripts cannot access files, websites, secrets or the shell. Only the runner reads the program selected by the user.
 
 ## Waiting on Sajid
@@ -22,6 +23,12 @@ Use the [ViLok board](https://github.com/users/sazid63/projects/2/views/1) and l
 - The remaining version 1 wording, including permissions, file types and windows. The original [command draft](https://claude.ai/artifact/8jsLoR9ZGT3yhFmfWFFcMq) and four proposed programs are separate from this preview. The original draft files were stored in the Claude project under vilok-v1.
 - Whether file permissions should separate reading, adding and removing, and whether the wording should be `if kind of photo is "picture"`.
 - Which GPL version to use.
+
+## Work outside main
+
+- [Draft PR #11](https://github.com/sazid63/ViLok/pull/11) contains a beginner review. Check its status before starting another review.
+- Copilot reported a starter kit on its session-local branch `work/starter-kit` at `3505722`, based on `0a3ac56`. Recover the patch, review it and retest against current main before counting those examples or tests as shipped.
+- Copilot also received a follow-up on diagnostics, reliability, integration tests and an AI quickstart. Check its latest handoff before editing those areas. A session-local commit is not a GitHub branch.
 
 ## Next
 
