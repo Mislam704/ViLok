@@ -51,5 +51,6 @@ node website/server.mjs
 ## Known Limitations
 
 - Canonical URLs are omitted until an official domain is chosen.
-- Live headless browser screenshots were not captured in this session.
 - Provisional SVG logo/wordmark await Sajid's final branding approval.
+- **Offline strategy:** Deliberately omits a persistent Service Worker cache for now so users never get stuck on a stale `vilok.wasm` interpreter without a versioned update mechanism. Once loaded, the playground executes entirely locally with zero network requests.
+- **Multilingual opportunity:** English is currently the only documentation language. Future Bengali + English documentation is a strong high-impact follow-up once the 0.3 language syntax stabilizes.
