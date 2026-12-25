@@ -1,6 +1,6 @@
 mod engine;
 
-use std::{env, fs, path::Path, process::ExitCode};
+use std::{env, fs, io, path::Path, process::ExitCode};
 
 const USAGE: &str = "Use 'vilok check price.vilok' or 'vilok run price.vilok'.";
 
@@ -28,7 +28,15 @@ fn cli() -> Result<(), String> {
     let run = match command.as_deref().and_then(|s| s.to_str()) {
         Some("run") => true,
         Some("check") => false,
+        Some("demo") if args.len() == 0 => {
+            return engine::check(include_str!("../examples/quiz.vilok"))?
+                .run(&mut io::stdin().lock(), &mut io::stdout().lock());
+        }
         Some("--help" | "-h") => {
+            println!(
+                "ViLok {}\nTry a built-in quiz with 'vilok demo'.",
+                env!("CARGO_PKG_VERSION")
+            );
             println!("{USAGE}");
             return Ok(());
         }
@@ -41,7 +49,7 @@ fn cli() -> Result<(), String> {
     let source = read_source(Path::new(&file))?;
     let program = engine::check(&source)?;
     if run {
-        program.run()?;
+        program.run(&mut io::stdin().lock(), &mut io::stdout().lock())?;
     } else {
         println!("Check passed. No steps ran.");
     }

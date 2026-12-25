@@ -1,158 +1,190 @@
-use std::collections::{HashMap, HashSet};
+mod parser;
+pub use parser::check;
 
-type Values<'a> = HashMap<&'a str, i64>;
+use std::collections::HashMap;
+use std::io::{BufRead, Write};
+use std::rc::Rc;
 
-enum Operand<'a> {
+#[derive(Clone, Copy, PartialEq)]
+enum Kind {
+    Number,
+    Text,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+enum Value {
     Number(i64),
+    Text(Rc<str>),
+}
+
+enum Term<'a> {
+    Literal(Value),
     Name(&'a str),
 }
 
-impl Operand<'_> {
-    fn value(&self, values: &Values) -> i64 {
+enum Expression<'a> {
+    Single(Term<'a>),
+    Sum(Term<'a>, Term<'a>),
+}
+
+enum Action<'a> {
+    Set(&'a str, Expression<'a>),
+    Show(Expression<'a>),
+    Ask(&'a str, Kind),
+    If(Term<'a>, Term<'a>, Program<'a>, Program<'a>),
+    Repeat(Term<'a>, Program<'a>),
+}
+
+struct Step<'a> {
+    line: usize,
+    action: Action<'a>,
+}
+pub struct Program<'a>(Vec<Step<'a>>);
+
+type Values<'a> = HashMap<&'a str, Value>;
+
+impl Term<'_> {
+    fn get(&self, values: &Values) -> Value {
         match self {
-            Self::Number(n) => *n,
-            // Checking guarantees every name was set by an earlier line.
-            Self::Name(name) => values[name],
+            Self::Literal(value) => value.clone(),
+            Self::Name(name) => values[name].clone(),
+        }
+    }
+
+    fn number(&self, values: &Values) -> i64 {
+        let Value::Number(n) = self.get(values) else {
+            unreachable!("check requires a number here")
+        };
+        n
+    }
+}
+
+impl Expression<'_> {
+    fn evaluate(&self, values: &Values) -> Result<Value, &'static str> {
+        match self {
+            Self::Single(term) => Ok(term.get(values)),
+            Self::Sum(left, right) => left
+                .number(values)
+                .checked_add(right.number(values))
+                .map(Value::Number)
+                .ok_or("The sum is too large. Use smaller numbers."),
         }
     }
 }
 
-struct Assignment<'a> {
-    line: usize,
-    name: &'a str,
-    first: Operand<'a>,
-    added: Option<Operand<'a>>,
+fn whole(text: &str) -> Option<i64> {
+    if text.bytes().all(|b| b.is_ascii_digit()) {
+        text.parse().ok()
+    } else {
+        None
+    }
 }
 
-pub struct Program<'a>(Vec<Assignment<'a>>);
-
-fn valid_name(word: &str) -> bool {
-    !word.is_empty()
-        && word.bytes().all(|b| b.is_ascii_alphabetic())
-        && !matches!(word, "set" | "to" | "is")
+struct Run<'a, 'io> {
+    values: Values<'a>,
+    input: &'io mut dyn BufRead,
+    output: &'io mut dyn Write,
+    done: usize,
 }
 
-fn operand<'a>(word: &'a str, known: &HashSet<&str>) -> Result<Operand<'a>, String> {
-    if word.bytes().all(|b| b.is_ascii_digit()) {
-        return word
-            .parse()
-            .map(Operand::Number)
-            .map_err(|_| format!("That number is too large. Use at most {}.", i64::MAX));
-    }
-    if !valid_name(word) {
-        return Err("Use a whole number like 20 or a name like price.".into());
-    }
-    if !known.contains(word) {
-        return Err(format!(
-            "'{word}' has no value yet. Set it first, like 'set {word} to 20'."
-        ));
-    }
-    Ok(Operand::Name(word))
-}
+const WRITE_ERROR: &str = "Could not show the result. Check that your terminal is open.";
 
-fn assignment<'a>(
-    line: usize,
-    text: &'a str,
-    known: &HashSet<&str>,
-) -> Result<Assignment<'a>, String> {
-    let words: Vec<_> = text.split_whitespace().collect();
-    let ["set", name, "to", rest @ ..] = words.as_slice() else {
-        return Err("Use 'set price to 20'. Only 'set' is supported so far.".into());
-    };
-    if !valid_name(name) {
-        return Err("Choose a name like 'price' using letters a to z or A to Z. Avoid 'set', 'to' and 'is'.".into());
-    }
-    let (first, added) = match rest {
-        [first] => (operand(first, known)?, None),
-        [first, "+", second] => (operand(first, known)?, Some(operand(second, known)?)),
-        _ => return Err("Try 'set price to 20' or 'set price to price + 5'.".into()),
-    };
-    Ok(Assignment {
-        line,
-        name,
-        first,
-        added,
-    })
-}
-
-// The engine receives only text. It has no file, network or shell commands.
-pub fn check(source: &str) -> Result<Program<'_>, String> {
-    let mut known = HashSet::new();
-    let mut steps = Vec::new();
-    for (index, text) in source.trim_start_matches('\u{feff}').lines().enumerate() {
-        if text.trim().is_empty() {
-            continue;
+impl<'a> Run<'a, '_> {
+    fn ask(&mut self, name: &str, kind: Kind) -> Result<Value, &'static str> {
+        loop {
+            write!(self.output, "{name}: ")
+                .and_then(|_| self.output.flush())
+                .map_err(|_| WRITE_ERROR)?;
+            let mut answer = String::new();
+            if self
+                .input
+                .read_line(&mut answer)
+                .map_err(|_| "Could not read the answer. Try typing it again.")?
+                == 0
+            {
+                return Err("Input ended. Run again and answer the question.");
+            }
+            let text = answer.trim_end_matches(['\r', '\n']);
+            if kind == Kind::Text && !text.chars().any(char::is_control) {
+                return Ok(Value::Text(text.into()));
+            }
+            if kind == Kind::Number {
+                if let Some(number) = whole(text.trim()) {
+                    return Ok(Value::Number(number));
+                }
+                writeln!(
+                    self.output,
+                    "Enter a whole number from 0 to {}. Try 5.",
+                    i64::MAX
+                )
+            } else {
+                writeln!(self.output, "Enter plain text without control characters.")
+            }
+            .map_err(|_| WRITE_ERROR)?;
         }
-        let line = index + 1;
-        let step = assignment(line, text, &known)
-            .map_err(|why| format!("Line {line}: {why} No steps ran."))?;
-        known.insert(step.name);
-        steps.push(step);
     }
-    Ok(Program(steps))
+
+    fn count(&mut self, line: usize) -> Result<(), String> {
+        if self.done >= 1_000_000 {
+            return Err(format!(
+                "Line {line}: This run reached one million steps. Try fewer repeats."
+            ));
+        }
+        self.done += 1;
+        Ok(())
+    }
+
+    fn block(&mut self, program: &Program<'a>) -> Result<(), String> {
+        for Step { line, action } in &program.0 {
+            let done = self.done;
+            let fail = |why: &str| format!("Line {line}: {why} Steps completed: {done}.");
+            self.count(*line)?;
+            match action {
+                Action::Set(name, expression) => {
+                    let value = expression.evaluate(&self.values).map_err(fail)?;
+                    self.values.insert(name, value);
+                }
+                Action::Show(expression) => {
+                    match expression.evaluate(&self.values).map_err(fail)? {
+                        Value::Text(text) => writeln!(self.output, "{text}"),
+                        Value::Number(n) => writeln!(self.output, "{n}"),
+                    }
+                    .map_err(|_| fail(WRITE_ERROR))?;
+                }
+                Action::Ask(name, kind) => {
+                    let answer = self.ask(name, *kind).map_err(fail)?;
+                    self.values.insert(name, answer);
+                }
+                Action::If(left, right, yes, no) => {
+                    let equal = left.get(&self.values) == right.get(&self.values);
+                    self.block(if equal { yes } else { no })?;
+                }
+                Action::Repeat(times, body) => {
+                    let total = times.number(&self.values);
+                    for i in 0..total {
+                        if i > 0 {
+                            self.count(*line)?;
+                        }
+                        self.block(body)?;
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
 }
 
 impl<'a> Program<'a> {
-    pub fn run(&self) -> Result<Values<'a>, String> {
-        let mut values = Values::new();
-        for (done, step) in self.0.iter().enumerate() {
-            let mut value = step.first.value(&values);
-            if let Some(other) = &step.added {
-                value = value.checked_add(other.value(&values)).ok_or_else(|| format!(
-                    "Line {}: The sum is too large. Use smaller numbers. Steps completed: {done}. This line did not change '{}'.",
-                    step.line, step.name
-                ))?;
-            }
-            values.insert(step.name, value);
-        }
-        Ok(values)
+    pub fn run(&self, input: &mut dyn BufRead, output: &mut dyn Write) -> Result<(), String> {
+        let mut run = Run {
+            values: Values::new(),
+            input,
+            output,
+            done: 0,
+        };
+        run.block(self)
     }
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn price_example() {
-        let program = check(include_str!("../examples/price.vilok")).unwrap();
-        assert_eq!(program.run().unwrap()["price"], 25);
-    }
-
-    #[test]
-    fn uses_previous_values_and_handles_windows_text() {
-        let source = "\u{feff}set a to 1 + 2\r\n\r\n set b to a\r\nset a to a + b";
-        let values = check(source).unwrap().run().unwrap();
-        assert_eq!((values["a"], values["b"]), (6, 3));
-    }
-
-    #[test]
-    fn rejects_invalid_lines_before_running() {
-        for bad in [
-            "set a is 1",
-            "set 1 to 2",
-            "set b to b + 1",
-            "set a to 1 +",
-            "set a to 1 + 2 + 3",
-            "set a to 9223372036854775808",
-            "set a to \"hi\"",
-            "allow reading files",
-            "show a",
-            "set a to 2 extra",
-        ] {
-            let source = format!("set a to 1\n\n{bad}");
-            let error = check(&source).err().expect(bad);
-            assert!(
-                error.contains("Line 3") && error.contains("No steps ran"),
-                "{bad}"
-            );
-        }
-    }
-
-    #[test]
-    fn check_does_not_execute_addition() {
-        let program = check("set a to 9223372036854775807\nset a to a + 1").unwrap();
-        let error = program.run().unwrap_err();
-        assert!(error.contains("Line 2") && error.contains("Steps completed: 1"));
-    }
-}
+mod tests;

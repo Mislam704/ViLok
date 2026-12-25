@@ -1,0 +1,18 @@
+show "What is your name?"
+ask for text as name
+show "Welcome!"
+show name
+show "How many items are you buying?"
+ask for a number as items
+set total to 0
+repeat items times
+    show "Enter the price in whole dollars."
+    ask for a number as price
+    set total to total + price
+end repeat
+if items is 0
+    show "Your basket is empty."
+otherwise
+    show "Total in dollars"
+    show total
+end if

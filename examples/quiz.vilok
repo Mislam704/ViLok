@@ -1,0 +1,7 @@
+show "What is 8 + 7?"
+ask for a number as answer
+if answer is 15
+    show "Correct!"
+otherwise
+    show "The answer is 15."
+end if
