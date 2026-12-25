@@ -4,14 +4,28 @@
     "body": [
       "show \"${1:Hello, world!}\""
     ],
-    "description": "Show a message on screen"
+    "description": "Show a greeting message"
+  },
+  "Show Text or Value": {
+    "prefix": "show",
+    "body": [
+      "show ${1:\"Message\"}"
+    ],
+    "description": "Display text in quotes or a stored value"
   },
   "Set Variable": {
     "prefix": "set",
     "body": [
       "set ${1:price} to ${2:20}"
     ],
-    "description": "Store a number or text value in a variable"
+    "description": "Store a number or text value"
+  },
+  "Change Variable by Adding": {
+    "prefix": "change",
+    "body": [
+      "set ${1:price} to ${1:price} + ${2:5}"
+    ],
+    "description": "Update a number by adding another number"
   },
   "Ask for Text": {
     "prefix": "asktext",
@@ -24,7 +38,7 @@
   "Ask for Number": {
     "prefix": "asknum",
     "body": [
-      "show \"${1:Enter a whole number:}\"",
+      "show \"${1:Enter a whole number.}\"",
       "ask for a number as ${2:count}"
     ],
     "description": "Ask the user for a whole number"
@@ -36,7 +50,7 @@
       "\t${0:show \"Correct!\"}",
       "end if"
     ],
-    "description": "Run steps when a condition matches"
+    "description": "Run steps when two values match"
   },
   "If Otherwise Block": {
     "prefix": "ifelse",
@@ -57,6 +71,30 @@
       "end repeat"
     ],
     "description": "Repeat steps a fixed number of times"
+  },
+  "Counter Loop": {
+    "prefix": "counter",
+    "body": [
+      "set ${1:count} to 0",
+      "repeat ${2:3} times",
+      "\tset ${1:count} to ${1:count} + 1",
+      "end repeat",
+      "show ${1:count}"
+    ],
+    "description": "Count how many times a loop runs"
+  },
+  "Running Total": {
+    "prefix": "total",
+    "body": [
+      "set ${1:total} to 0",
+      "repeat ${2:3} times",
+      "\tshow \"${3:Enter a whole number.}\"",
+      "\task for a number as ${4:price}",
+      "\tset ${1:total} to ${1:total} + ${4:price}",
+      "end repeat",
+      "show ${1:total}"
+    ],
+    "description": "Ask for several numbers and add them up"
   },
   "Simple Interactive Program": {
     "prefix": "program",
