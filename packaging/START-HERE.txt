@@ -1,24 +1,41 @@
 Welcome to ViLok!
 =================
 
-ViLok is a lightweight, security-first, English-based programming language.
-You do not need to install Rust or anything else to use this folder.
+ViLok is a lightweight, security-first, English-based programming language
+built so beginners and AI-assisted developers can read what code does:
+"You can read what AI wrote."
+
+You do not need to install Rust or administrator tools to use this folder.
+
+
+WHAT VILOK 0.2.0 CAN DO TODAY
+-----------------------------
+- Store text and whole numbers (set price to 20).
+- Add two numbers (set total to total + price).
+- Show messages and values (show "Hello!").
+- Ask questions and re-prompt on bad number input (ask for a number as age).
+- Choose between two paths (if ... is ... / otherwise / end if).
+- Repeat steps (repeat 3 times / end repeat).
+- Check the entire program before running a single step.
+
+Safety note: Scripts in this preview cannot access your files, websites,
+secrets, or system shell. Only the runner reads the .vilok file you choose.
 
 
 1. RUN YOUR FIRST PROGRAM
 -------------------------
 Double-click "Try-ViLok.cmd" in this folder.
-A black window will open and run a short quiz:
+A terminal window will open and run the built-in quiz:
 
   What is 8 + 7?
 
 Type 15 and press Enter.
 
-To run the other example programs:
-1. Open this folder in File Explorer.
-2. Right-click an empty space in the folder and choose "Open in Terminal"
-   (or hold Shift + right-click and choose "Open PowerShell window here").
-3. Type one of these commands and press Enter:
+To run the included examples:
+1. Open this folder in File Explorer (make sure you extracted the ZIP first).
+2. Right-click an empty space and choose "Open in Terminal"
+   (or Shift + right-click -> "Open PowerShell window here").
+3. Run:
 
    .\vilok.exe run examples\price.vilok
    .\vilok.exe run examples\shopping.vilok
@@ -28,7 +45,7 @@ To run the other example programs:
 2. CREATE YOUR OWN .vilok FILE
 ------------------------------
 1. Open Notepad (or any plain-text editor such as VS Code).
-2. Type this short program:
+2. Type:
 
    show "What is your name?"
    ask for text as name
@@ -36,19 +53,17 @@ To run the other example programs:
    show name
 
 3. Save it inside this folder as "hello.vilok".
-   Important: in Notepad's Save dialog, change "Save as type" to
-   "All Files (*.*)" and set Encoding to "UTF-8", so Windows does not
-   save it as "hello.vilok.txt".
+   Important: in Notepad, set "Save as type" to "All Files (*.*)" and
+   "Encoding" to "UTF-8", so Windows does not save it as "hello.vilok.txt".
 
 
 3. CHECK AND RUN YOUR PROGRAM
 -----------------------------
-ViLok checks the entire program before running a single step.
-In Terminal / PowerShell inside this folder, run:
+Always check first so ViLok can catch mistakes before anything runs:
 
    .\vilok.exe check hello.vilok
 
-If everything looks good, you will see:
+When it passes, you will see:
 
    Check passed. No steps ran.
 
@@ -57,37 +72,30 @@ Now run it:
    .\vilok.exe run hello.vilok
 
 
-4. COMMON MISTAKES AND HOW TO FIX THEM
---------------------------------------
+4. COMMON MISTAKES (QUICK FIX)
+------------------------------
 - "Choose a program file ending in .vilok."
-  Your file was probably saved as "hello.vilok.txt". Rename it to
-  "hello.vilok" (turn on "File name extensions" in File Explorer View
-  settings if you cannot see ".txt").
+  Rename "hello.vilok.txt" to "hello.vilok" (turn on "File name extensions"
+  in File Explorer View settings if you cannot see ".txt").
 
 - "Could not find a program at '...'"
-  Make sure your terminal is open in the same folder as vilok.exe and
-  check the spelling of the file name.
+  Check that your terminal is inside this ViLok folder and verify spelling.
 
 - Curly quotes instead of straight quotes
   Use straight double quotes "like this", not curly quotes “like this”.
 
-- Uppercase commands
+- Uppercase commands or wrong words
   Write commands in lowercase: show, ask, set, if, otherwise, end if,
   repeat, end repeat.
 
-- Missing closing words
-  Every "if" needs "end if", and every "repeat" needs "end repeat".
-
-- Mixing text and numbers
-  Use "ask for text as name" for words, and "ask for a number as age"
-  for whole numbers.
-
 - Forgetting .\ in PowerShell
-  PowerShell requires ".\vilok.exe" (with dot-backslash) when running
-  a program from the current folder.
+  Run ".\vilok.exe" (with dot-backslash) when inside this folder.
 
 
-5. NEXT STEPS
--------------
-Read "guide.md" in this folder for the full one-page language reference,
-or open the files in "examples\" to see how they work.
+5. WHERE TO FIND HELP
+---------------------
+- docs\guide.md            One-page ViLok language guide
+- docs\troubleshooting.md  Detailed fixes for common errors
+- docs\installation.md     Windows, macOS, and Linux setup
+- docs\README.md           Index of all documentation
+- examples\                Working programs you can copy and edit
