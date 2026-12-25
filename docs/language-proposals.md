@@ -21,7 +21,7 @@ set total to price * 3
 set share to bill / 4
 ```
 
-Why beginners get it: these are the keys on a phone calculator and the signs used in spreadsheets. Words like "times" would clash with `repeat 3 times`, and `x` looks like a name.
+Why beginners get it: these are the signs on a phone calculator and in spreadsheets. "times" would clash with `repeat 3 times`.
 
 Confusion: `*` is new to some people. The checker should answer `x` or `×` with "Use * to multiply." Mixing signs is the bigger risk, because few people remember that `2 + 3 * 4` is 14. So a line may use only one kind of sign unless brackets show the order:
 
@@ -58,7 +58,7 @@ show total
 
 This shows `7.50`.
 
-Why: beginners shouldn't need to learn that whole numbers and decimals are two kinds of number. One kind keeps the "text or number" rule simple.
+Why: beginners shouldn't have to learn two kinds of number.
 
 Confusion and safety:
 
@@ -80,7 +80,7 @@ This shows `3.33`.
 
 Why: "round to 2 places" is how people talk about money.
 
-Confusion: people may expect `show` to round for them. It shouldn't, so what you see is always what's stored.
+Confusion: people may expect `show` to round. It shouldn't, so what you see is what's stored.
 
 ## 2. Comparisons
 
@@ -147,7 +147,7 @@ end for
 show count of basket
 ```
 
-Why: it's how you'd talk about a shopping list. `for each ... end for` matches the sketch program in docs/decisions.md. Every list starts empty and grows with `add`, so there's one way to build one and no commas or brackets to learn.
+Why: it's how you'd talk about a shopping list, and `for each ... end for` matches the sketch in docs/decisions.md. Every list starts empty and grows with `add`, so there are no commas or brackets to learn.
 
 Confusion and safety:
 
@@ -200,11 +200,3 @@ Confusion and safety:
 - Inputs go in by position, so `addtax using 0.15 and 20` is a silent mistake. The guide should keep tasks to one or two inputs.
 - A task that calls itself could run forever. The existing step limit covers this, with a message that names the task.
 - When file and web permissions arrive, a task must not get access the program didn't list at the top. Permissions belong to the whole program, so a reader can see all of them in one place.
-- The guide has to stay one page. Tasks would probably be the last thing on it.
-
-## Suggested order
-
-1. Comparisons: small, and the most asked for.
-2. Subtraction, negative numbers and `*` and `/`, then decimals and rounding once issue #6 is settled.
-3. Lists.
-4. Tasks, after the name rules.
