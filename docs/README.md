@@ -1,0 +1,31 @@
+# ViLok Documentation
+
+Find the right guide for what you are doing.
+
+## Beginners
+- [One-page language guide](guide.md) — learn all current ViLok commands on one page.
+- [Installation guide](installation.md) — download or build ViLok on Windows, macOS, and Linux.
+- [Troubleshooting](troubleshooting.md) — plain-English fixes for common mistakes and errors.
+
+## AI-assisted developers ("vibe coders")
+- [One-page language guide](guide.md) — compact enough to paste into any AI prompt.
+- [Troubleshooting](troubleshooting.md) — exact error messages and fixes for `vilok check`.
+- [VS Code / Antigravity / Cursor extension](../editors/vscode/README.md) — syntax highlighting and 12 snippets.
+
+## Experienced programmers
+- [Design decisions](decisions.md) — agreed language philosophy, safety model, and open questions.
+- [Current state](state.md) — what works today and what is waiting on Sajid.
+- [Developer experience audit](developer-experience-audit.md) — friction review across five user groups.
+- [Beginner review](beginner-review.md) — Claude's review of syntax friction for first-timers.
+- [Language proposals](language-proposals.md) — draft ideas awaiting Sajid's decisions.
+
+## Contributors and release maintainers
+- [Contributor guide](../CONTRIBUTING.md) — local setup, checks, and pull request workflow.
+- [Release checklist](release-checklist.md) — metrics, security review, packaging, and release notes template.
+- [AI contributor rules](../AGENTS.md) — shared workflow for coding assistants.
+
+## Editor users
+- [VS Code, Antigravity, and Cursor extension](../editors/vscode/README.md) — manual installation, testing, and snippet list.
+
+## Building from source
+- [Installation guide](installation.md) — Rust build commands and portable packaging scripts for Windows, Linux, and macOS.
