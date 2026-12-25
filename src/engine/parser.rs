@@ -2,19 +2,32 @@ use super::*;
 
 type Names<'a> = HashMap<&'a str, Kind>;
 
+const SMART_QUOTES: [char; 2] = ['“', '”'];
+const QUOTE_HELP: &str =
+    "Use straight double quotes, like \"Hello\". Replace the curly quotes around the text.";
+
 fn words(mut text: &str) -> Result<Vec<&str>, String> {
     let mut result = Vec::new();
     while !text.is_empty() {
         let size = if let Some(after) = text.strip_prefix('"') {
-            let end = after
-                .find('"')
-                .ok_or("Close the text with a double quote (\").")?;
+            // Curly punctuation inside a complete string belongs to the user.
+            let end = after.find('"').ok_or_else(|| {
+                if after.contains(SMART_QUOTES) {
+                    QUOTE_HELP
+                } else {
+                    "Close the text with a double quote (\")."
+                }
+            })?;
             if after[..end].chars().any(char::is_control) {
                 return Err("Remove control characters from the text.".into());
             }
             end + 2
         } else {
-            text.find(char::is_whitespace).unwrap_or(text.len())
+            let end = text.find(char::is_whitespace).unwrap_or(text.len());
+            if text[..end].contains(SMART_QUOTES) {
+                return Err(QUOTE_HELP.into());
+            }
+            end
         };
         let (word, rest) = text.split_at(size);
         if !rest.is_empty() && !rest.starts_with(char::is_whitespace) {
