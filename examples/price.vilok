@@ -1,0 +1,2 @@
+set price to 20
+set price to price + 5
