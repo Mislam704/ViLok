@@ -118,6 +118,7 @@
   function closeSearch() {
     if (!backdrop) return;
     backdrop.hidden = true;
+    if (searchBtn) searchBtn.focus();
   }
 
   if (searchBtn) searchBtn.addEventListener("click", openSearch);
@@ -165,6 +166,20 @@
   }
   if (exSearch) exSearch.addEventListener("input", filterExamples);
   if (exCategory) exCategory.addEventListener("change", filterExamples);
+
+  // Load the playground iframe once with any safe static example/lesson IDs (never raw code).
+  const pgFrame = document.querySelector(".playground-frame");
+  if (pgFrame) {
+    const baseSrc = pgFrame.dataset.src || "/playground-app/index.html";
+    const params = new URLSearchParams(window.location.search);
+    const forward = new URLSearchParams();
+    const ex = params.get("example");
+    const lesson = params.get("lesson");
+    if (ex && /^[a-z0-9-]+$/.test(ex)) forward.set("example", ex);
+    if (lesson && /^\d+$/.test(lesson)) forward.set("lesson", lesson);
+    const qs = forward.toString();
+    pgFrame.src = qs ? `${baseSrc}?${qs}` : baseSrc;
+  }
 
   // Local OS detection hint on /download/
   const osHint = document.getElementById("detectedOs");

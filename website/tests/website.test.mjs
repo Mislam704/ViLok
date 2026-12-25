@@ -73,4 +73,20 @@ const searchIndex = JSON.parse(fs.readFileSync(path.join(distDir, "search-index.
 assert.ok(searchIndex.length >= 20, "Search index should contain pages, docs, and examples");
 console.log(`Search index verified (${searchIndex.length} entries).`);
 
+// Check ?example= and ?lesson= query links reference real IDs
+const { EXAMPLES, LESSONS } = await import("../../playground/src/content.js");
+const exIds = new Set(EXAMPLES.map((e) => e.id));
+const lessonIds = new Set(LESSONS.map((l) => String(l.id)));
+let queryLinks = 0;
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(file, "utf8");
+  for (const m of html.matchAll(/\/playground\/\?(example|lesson)=([a-z0-9-]+)/g)) {
+    const [, kind, val] = m;
+    if (kind === "example") assert.equal(exIds.has(val), true, `Unknown example id in ${file}: ${val}`);
+    if (kind === "lesson") assert.equal(lessonIds.has(val), true, `Unknown lesson id in ${file}: ${val}`);
+    queryLinks++;
+  }
+}
+console.log(`Verified ${queryLinks} Playground deep-links.`);
+
 console.log("All website QA tests passed.");

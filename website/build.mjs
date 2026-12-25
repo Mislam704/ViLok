@@ -276,7 +276,7 @@ function buildLearnPage() {
       <p><strong>Exercise:</strong> ${escapeHtml(l.exercise)}</p>
       <p style="font-size:13px;margin-top:4px;"><strong>Hint:</strong> ${escapeHtml(l.hint)}</p>
       <div class="card-actions">
-        <a class="btn btn-primary btn-sm" href="/playground/">Try in Playground</a>
+        <a class="btn btn-primary btn-sm" href="/playground/?lesson=${l.id}">Try in Playground</a>
         <button class="btn btn-sm" type="button" data-download-code data-filename="lesson-${l.id}.vilok">Download .vilok</button>
       </div>
     </article>`
@@ -305,7 +305,7 @@ function buildExamplesPage() {
       ${codeBlock(ex.code, "vilok")}
       <p style="font-size:13px;"><strong>Expected:</strong> ${escapeHtml(ex.expected)}</p>
       <div class="card-actions">
-        <a class="btn btn-primary btn-sm" href="/playground/">Try in Playground</a>
+        <a class="btn btn-primary btn-sm" href="/playground/?example=${escapeHtml(ex.id)}">Try in Playground</a>
         <button class="btn btn-sm" type="button" data-download-code data-filename="${escapeHtml(ex.id)}.vilok">Download .vilok</button>
       </div>
     </article>`
@@ -333,7 +333,7 @@ function buildExamplesPage() {
 
 function buildPlaygroundPage(hasWasm) {
   const inner = hasWasm
-    ? `<div class="playground-frame-wrap"><iframe class="playground-frame" src="/playground-app/index.html" title="Interactive ViLok Playground"></iframe></div>`
+    ? `<div class="playground-frame-wrap"><iframe class="playground-frame" data-src="/playground-app/index.html" src="about:blank" title="Interactive ViLok Playground"></iframe><noscript><p>JavaScript is needed for the embedded playground. <a href="/playground-app/index.html">Open standalone playground</a>.</p></noscript></div>`
     : `<div class="callout">The WebAssembly build (<code>vilok.wasm</code>) was not present when this site was generated. Build it with <code>cargo rustc --lib --crate-type cdylib --target wasm32-unknown-unknown --release --locked</code> and rerun <code>node website/build.mjs</code>.</div>`;
 
   return layout({
@@ -500,19 +500,19 @@ function buildRoadmapPage() {
     </div></section>
     <section class="section"><div class="container grid-3">
       <article class="card">
-        <span class="card-meta">Working now</span>
-        <h3>Preview ${escapeHtml(VERSION)}</h3>
-        <p><code>set</code>, <code>show</code>, <code>ask</code>, <code>if</code>/<code>otherwise</code>/<code>end if</code>, <code>repeat</code>/<code>end repeat</code>, two-number addition, pre-run checking, CLI, portable packaging scripts, VS Code extension, and WASM playground.</p>
+        <span class="card-meta">AVAILABLE NOW · ${escapeHtml(VERSION)}</span>
+        <h3>Preview interpreter</h3>
+        <p><code>set</code>, <code>show</code>, <code>ask</code>, <code>if</code>/<code>otherwise</code>/<code>end if</code>, <code>repeat</code>/<code>end repeat</code>, non-negative whole-number addition, pre-run checking, CLI, and WASM playground.</p>
       </article>
       <article class="card">
-        <span class="card-meta">Approved next</span>
-        <h3>0.3 wording &amp; build plan</h3>
-        <p>Sajid approved the 0.3 wording milestone on GitHub. Track implementation progress in <a href="/docs/state/">current state</a> and <a href="/docs/decisions/">design decisions</a>.</p>
+        <span class="card-meta">APPROVED FOR FUTURE · 0.3+</span>
+        <h3>Arithmetic, decimals &amp; permissions</h3>
+        <p>Subtraction, multiplication, negative numbers, and brackets are approved for 0.3. Exact decimal arithmetic, division, and plain-English file permission prompts are decided for after 0.3. <strong>None are implemented in ${escapeHtml(VERSION)}.</strong></p>
       </article>
       <article class="card">
-        <span class="card-meta">Proposed / open</span>
-        <h3>Permissions &amp; desktop windows</h3>
-        <p>Plain-English file/network permission checks, richer collections, and simple desktop windows remain under design review. See <a href="/docs/language-proposals/">proposals</a>.</p>
+        <span class="card-meta">PROPOSED / EXPERIMENTAL</span>
+        <h3>Input budgets, editors &amp; windows</h3>
+        <p>Configurable runner input limits, VS Code/Antigravity/Cursor extension (experimental), website &amp; playground, and simple desktop windows remain proposed or experimental.</p>
       </article>
     </div></section>`
   });

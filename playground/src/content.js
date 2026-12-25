@@ -141,6 +141,20 @@ if packed is "yes"
 otherwise
     show "Remember your charger."
 end if`
+  },
+  {
+    id: "unicode",
+    category: "Text and numbers",
+    title: "World greetings (Unicode)",
+    difficulty: "Beginner",
+    description: "Shows UTF-8 text in Bengali, Arabic, Japanese, accented European letters, and emoji.",
+    expected: "Prints all five multilingual greeting lines cleanly.",
+    defaultInput: "",
+    code: `show "হ্যালো! (Bengali)"
+show "مرحبا! (Arabic)"
+show "こんにちは! (Japanese)"
+show "Café, naïve, résumé (European)"
+show "Ready to learn ViLok! 🚀"`
   }
 ];
 

@@ -94,4 +94,65 @@ assert.equal(toks[2].type, "string");
 assert.equal(toks[2].text, '"if repeat end if otherwise"');
 console.log("Highlighter string isolation verified.");
 
+// 7. Empty program check & run
+const emptyCheck = runWasm("check", "");
+assert.equal(emptyCheck.ok, true);
+const emptyRun = runWasm("run", "");
+assert.equal(emptyRun.ok, true);
+assert.equal(emptyRun.output, "");
+console.log("Empty program verified.");
+
+// 8. Undefined variable diagnostic
+const undef = runWasm("check", "show missingvar");
+assert.equal(undef.ok, false);
+assert.match(undef.message, /missingvar/);
+console.log("Undefined variable diagnostic verified.");
+
+// 9. Nested conditions and repeat 0 times
+const nested = runWasm("run", `set a to 1
+set b to 2
+if a is 1
+    if b is 2
+        show "nested ok"
+    end if
+end if
+repeat 0 times
+    show "never"
+end repeat`);
+assert.equal(nested.ok, true);
+assert.equal(nested.output.trim(), "nested ok");
+console.log("Nested conditions & zero-repeat loop verified.");
+
+// 10. Unexpected end of input
+const eof = runWasm("run", "ask for text as name", "");
+assert.equal(eof.ok, false);
+assert.match(eof.message, /Input ended/);
+console.log("Unexpected EOF diagnostic verified.");
+
+// 11. Runtime arithmetic overflow does not corrupt subsequent runs
+const overflow = runWasm("run", "set big to 9223372036854775807\nset boom to big + 1");
+assert.equal(overflow.ok, false);
+assert.match(overflow.message, /too large/);
+const afterOverflow = runWasm("run", 'show "recovered"');
+assert.equal(afterOverflow.ok, true);
+assert.equal(afterOverflow.output.trim(), "recovered");
+console.log("Arithmetic overflow & post-error recovery verified.");
+
+// 12. Output cap safeguard (256 KB)
+const bigOut = runWasm("run", `repeat 30000 times
+    show "0123456789"
+end repeat`);
+assert.equal(bigOut.ok, false);
+assert.match(bigOut.message, /256 KB/);
+const afterBig = runWasm("run", 'show "clean"');
+assert.equal(afterBig.ok, true);
+assert.equal(afterBig.output.trim(), "clean");
+console.log("256 KB output cap & recovery verified.");
+
+// 13. CRLF line endings
+const crlf = runWasm("run", 'set x to 10\r\nset x to x + 5\r\nshow x\r\n');
+assert.equal(crlf.ok, true);
+assert.equal(crlf.output.trim(), "15");
+console.log("CRLF line endings verified.");
+
 console.log("All playground tests passed.");
