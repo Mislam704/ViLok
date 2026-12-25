@@ -23,7 +23,7 @@ Every `allow` line goes at the top of the program, before any other command, so 
 | Delete files | `allow deleting files in "Downloads"` |
 | Read a website | `allow visiting "weather.example.com"` |
 | Send data to a website | `allow sending to "forms.example.com"` |
-| Use a secret | `allow using secret "weather_key" with "weather.example.com"` |
+| Use a secret | `allow using secret "weather_key" for "weather.example.com"` |
 
 Why five file verbs: each answers a different "what could go wrong" question, and the approval screen can show the scary ones in red. Moving names both folders, because it removes from one and adds to another. Whether to merge some of these (the open question "reading, adding and removing") is in [decisions needed](decisions-needed.md).
 
