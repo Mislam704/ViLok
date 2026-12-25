@@ -1,0 +1,29 @@
+{
+  "autoClosingPairs": [
+    {
+      "open": "\"",
+      "close": "\"",
+      "notIn": [
+        "string"
+      ]
+    }
+  ],
+  "surroundingPairs": [
+    [
+      "\"",
+      "\""
+    ]
+  ],
+  "wordPattern": "[A-Za-z]+|[0-9]+",
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(if\\b.*\\bis\\b.*|otherwise\\b|repeat\\b.*\\btimes)\\s*$",
+    "decreaseIndentPattern": "^\\s*(otherwise|end\\s+(if|repeat))\\s*$"
+  },
+  "folding": {
+    "offSide": false,
+    "markers": {
+      "start": "^\\s*(if\\b.*\\bis\\b.*|repeat\\b.*\\btimes)\\s*$",
+      "end": "^\\s*end\\s+(if|repeat)\\s*$"
+    }
+  }
+}

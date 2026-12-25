@@ -1,0 +1,51 @@
+{
+  "name": "vilok-language-support",
+  "displayName": "ViLok",
+  "description": "Experimental language support for ViLok (.vilok): syntax highlighting, beginner snippets, and block editing.",
+  "version": "0.2.0",
+  "publisher": "vilok",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "vilok",
+    "beginner",
+    "english"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sazid63/ViLok.git"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "vilok",
+        "aliases": [
+          "ViLok",
+          "vilok"
+        ],
+        "extensions": [
+          ".vilok"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "vilok",
+        "scopeName": "source.vilok",
+        "path": "./syntaxes/vilok.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "vilok",
+        "path": "./snippets/vilok.json"
+      }
+    ]
+  }
+}
