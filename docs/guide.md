@@ -38,6 +38,12 @@ end if
 
 `is` compares two numbers or two pieces of text. Capitalization matters. Leave out `otherwise` and its lines if you only need the first choice. Indent to help readers. Always write the closing words.
 
+## Change the quiz
+
+Open `examples/quiz.vilok`. Change the question to `What is 6 + 6?`, the expected answer to `12`, and the hint to `The answer is 12.` Save the file. From the repository folder, run `cargo run -- run examples/quiz.vilok`.
+
+Type `12` to see `Correct!`. Run it again and type `10` to see the hint.
+
 ## Check your work
 
 Run `vilok check hello.vilok`, then `vilok run hello.vilok`. From source, use `cargo run --` in place of `vilok`.

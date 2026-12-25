@@ -22,6 +22,7 @@ fn bad_arguments_and_missing_files_fail() {
     for args in [
         vec![],
         vec!["run"],
+        vec!["demo", "extra"],
         vec!["read", "examples/price.vilok"],
         vec!["check", "Cargo.toml"],
         vec!["run", "missing.vilok"],
@@ -29,6 +30,31 @@ fn bad_arguments_and_missing_files_fail() {
     ] {
         let output = vilok(&args);
         assert!(!output.status.success() && !output.stderr.is_empty());
+    }
+}
+
+#[test]
+fn help_lists_all_commands() {
+    let output = vilok(&["--help"]);
+    assert!(output.status.success());
+    let help = String::from_utf8(output.stdout).unwrap();
+    for command in ["demo", "check <file.vilok>", "run <file.vilok>"] {
+        assert!(help.contains(command), "missing {command} from {help}");
+    }
+}
+
+#[test]
+fn misspelled_check_suggests_correct_command_without_opening_file() {
+    for (file, example) in [
+        ("missing.vilok", "missing.vilok"),
+        ("a;echo.vilok", "file.vilok"),
+    ] {
+        let output = vilok(&["chek", file]);
+        assert!(!output.status.success());
+        assert_eq!(
+            String::from_utf8(output.stderr).unwrap(),
+            format!("Unknown command 'chek'. Try 'vilok check {example}'.\n")
+        );
     }
 }
 

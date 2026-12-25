@@ -2,7 +2,8 @@ mod engine;
 
 use std::{env, fs, io, path::Path, process::ExitCode};
 
-const USAGE: &str = "Use 'vilok check price.vilok' or 'vilok run price.vilok'.";
+const USAGE: &str =
+    "Commands: 'vilok demo', 'vilok check price.vilok' and 'vilok run price.vilok'.";
 
 fn read_source(path: &Path) -> Result<String, String> {
     // The caller grants access to this one source file on the command line.
@@ -32,14 +33,34 @@ fn cli() -> Result<(), String> {
             return engine::check(include_str!("../examples/quiz.vilok"))?
                 .run(&mut io::stdin().lock(), &mut io::stdout().lock());
         }
+        Some("demo") => return Err(USAGE.into()),
         Some("--help" | "-h") => {
             println!(
-                "ViLok {}\nTry a built-in quiz with 'vilok demo'.",
+                "ViLok {}\nCommands:\n  demo\n  check <file.vilok>\n  run <file.vilok>",
                 env!("CARGO_PKG_VERSION")
             );
-            println!("{USAGE}");
             return Ok(());
         }
+        Some("chek") => {
+            let file = args.next();
+            if args.next().is_some() {
+                return Err(USAGE.into());
+            }
+            // Only suggest a command that can safely be pasted into a shell.
+            let example = file
+                .as_deref()
+                .and_then(|s| s.to_str())
+                .filter(|s| {
+                    s.ends_with(".vilok")
+                        && s.bytes()
+                            .all(|b| b.is_ascii_alphanumeric() || b"._-/".contains(&b))
+                })
+                .unwrap_or("file.vilok");
+            return Err(format!(
+                "Unknown command 'chek'. Try 'vilok check {example}'."
+            ));
+        }
+        Some(_) => return Err(format!("Unknown command. {USAGE}")),
         _ => return Err(USAGE.into()),
     };
     let file = args.next().ok_or(USAGE)?;

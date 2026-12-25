@@ -18,6 +18,36 @@ fn rejects(source: &str, message: &str) {
 }
 
 #[test]
+fn misplaced_otherwise_keeps_line_number_across_blank_crlf_lines() {
+    rejects(
+        "show \"before\"\r\n\r\nask for text as name\r\notherwise\r\n",
+        "Line 4: Check the matching 'if' or 'repeat'",
+    );
+}
+
+#[test]
+fn missing_end_if_inside_repeat_points_to_if() {
+    rejects(
+        "repeat 1 times\n if 1 is 1\n ask for text as name\nend repeat",
+        "Line 2: Close this 'if' with 'end if'",
+    );
+}
+
+#[test]
+fn nested_value_set_on_only_one_path_is_rejected() {
+    rejects(
+        "if 1 is 1\nif 1 is 2\nset result to 1\notherwise\nshow \"no\"\nend if\notherwise\nshow \"outer no\"\nend if\nshow result",
+        "Line 10: 'result' might have no value here",
+    );
+}
+
+#[test]
+fn nested_blocks_accept_blank_lines_and_crlf() {
+    let source = "set n to 1\r\n\r\nrepeat n times\r\n    if n is 1\r\n        show \"nested\"\r\n    end if\r\nend repeat\r\n";
+    assert_eq!(run(source, ""), "nested\n");
+}
+
+#[test]
 fn price_example() {
     assert_eq!(run(include_str!("../../examples/price.vilok"), ""), "25\n");
 }
