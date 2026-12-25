@@ -22,7 +22,7 @@ The 15 questions that matter most, in the order that unblocks interpreter work. 
 - **Question:** Which signs for subtract, multiply and divide, and what about order?
 - **Recommended:** `-`, `*`, `/`. A line with different signs needs brackets. Example: `set total to price + (price * tax)`.
 - **Alternative:** Words (`minus`, `times`, `divided by`). `times` clashes with `repeat 3 times`. Or normal maths order without brackets, which few people remember.
-- **Build:** Small. Overflow checks as for `+` today.
+- **Build:** Small. Overflow checks as for `+` today. `/` ships with decimals (question 8), because `7 / 2` has no good whole-number answer.
 
 ### 4. Negative numbers
 

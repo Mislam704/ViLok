@@ -26,7 +26,7 @@ These four rules predict almost every proposal well. The test below asks: given 
 
 ## Inconsistencies found
 
-1. **Command words can be names.** Only `set`, `to` and `is` are reserved, so `set show to 5` then `show show` runs today. Recommend reserving every command and joining word: `set to is show ask for text a number as if otherwise end repeat times`, plus each new one as it's approved.
+1. **Command words can be names.** Only `set`, `to` and `is` are reserved, so `set show to 5` then `show show` runs today. Recommend reserving every command and joining word: `set to is show ask for text number as if otherwise end repeat times`, plus each new one as it's approved. `a` can stay a name, since it only appears inside `ask` lines and is common in examples.
 2. **Capitals split names.** `set Price to 5` then `show price` fails with "might have no value". Commands must be lowercase but names need not be. Recommend lowercase-only names, so there's one spelling of every name.
 3. **`add` means two things.** `+` adds numbers and `add` would add list items. Keep `add` for lists only, and have the checker answer `add 5 to total` with the `set` form. The alternative, `put "milk" in basket`, avoids the clash but reads less naturally.
 4. **`and` would mean two things.** Conditions use `and` (`age is at least 13 and age is at most 19`) and task inputs use it too (`using price and rate`). This is safe only because a task can't be used inside `if`. Keep that rule, or switch task inputs to commas.

@@ -20,6 +20,7 @@ Everything in this folder is a **proposal** waiting for Sajid. What's decided li
 | [AI generation rules](ai-generation-rules.md) | Rules, common mistakes and evaluation tasks for AI-written ViLok |
 | [Roadmap](language-roadmap.md) | Feature scores and build order |
 | [Decisions needed](decisions-needed.md) | The 15 most important open questions |
+| [Build plan for 0.3](build-0.3.md) | Exact grammar, rules, messages and tests if decisions 1 to 7 are approved |
 
 Earlier work: [beginner review](../beginner-review.md) and [language proposals](../language-proposals.md). Where these documents differ, the newer one in this folder wins: `with` replaces the review's `show ... and ...`, and names may use `_`.
 
