@@ -336,14 +336,14 @@ fn failed_input_read_reports_an_error_after_flushing_the_prompt() {
 
     impl Read for FailedInput {
         fn read(&mut self, _: &mut [u8]) -> io::Result<usize> {
-            Err(io::Error::new(io::ErrorKind::Other, "read failed"))
+            Err(io::Error::other("read failed"))
         }
     }
 
     impl BufRead for FailedInput {
         fn fill_buf(&mut self) -> io::Result<&[u8]> {
             self.0.set(self.0.get() + 1);
-            Err(io::Error::new(io::ErrorKind::Other, "read failed"))
+            Err(io::Error::other("read failed"))
         }
 
         fn consume(&mut self, _: usize) {}
