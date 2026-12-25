@@ -1,0 +1,97 @@
+# Data model
+
+Proposal, not decided. Today ViLok has whole numbers and text ([specification](../specification.md#values)). This adds the fewest kinds that cover chores and simple windows.
+
+## Principles
+
+- **No type declarations.** A name's kind comes from its first value and never changes. This already works and beginners don't need words like "type" or "string".
+- **No automatic conversion.** Text never turns into a number or back by itself. **decided** for text and numbers; extended here to every kind.
+- **No "nothing" value.** The checker already guarantees a name has a value before it's used. Things that might be missing (a file, a list item) fail with a clear message and can be caught with `try` ([error handling](error-handling.md)).
+
+## Kinds
+
+### Numbers (whole, negative and decimal)
+
+One kind, `number`. Whole numbers, negatives (`-3`) and decimals (`2.50`) are all numbers.
+
+| | |
+| --- | --- |
+| Create | `set price to 2.50`, `set lives to -1`, `ask for a number as price` |
+| Display | As calculated, keeping decimal places: `2.50 * 3` shows `7.50`. No thousands separators |
+| Compare | By value: `2.5 is 2.50` is true. `is more than`, `is at least` and the rest work |
+| Operations | `+ - * /`, `round ... to 2 places` |
+| Errors | Dividing by zero, a result too large, `2.5.1`, `1,000` (comma) |
+
+Stored as an exact decimal, not floating point, so `0.1 + 0.2` is `0.3` and money adds up. Division keeps 10 places. An exact decimal type needs a small dependency such as `rust_decimal`; adding it is Sajid's call.
+
+`ask for a number` would accept `-3` and `2.50`. Whether to keep a whole-number-only prompt is in [decisions needed](decisions-needed.md).
+
+### Text
+
+| | |
+| --- | --- |
+| Create | `set color to "blue"`, `ask for text as name` |
+| Display | Without quotes |
+| Compare | `is` and `is not` only, exact and case-sensitive |
+| Operations | `show "Total:" with total` for display. No `+` on text |
+| Errors | `+` on text, `is more than` on text, a `"` inside text |
+
+A way to put a quote inside text (for example `""` inside quotes) can wait.
+
+### Yes and no
+
+For remembering a choice. "True" and "false" are jargon, so the values are `yes` and `no`.
+
+| | |
+| --- | --- |
+| Create | `set done to no` |
+| Display | `yes` or `no` |
+| Compare | `if done is yes`. There's no bare `if done` |
+| Operations | None. Set it to the other value |
+| Errors | Comparing with `"yes"` in quotes (that's text) |
+
+This is a small feature with clear value in windows (a ticked box) and loops ("found it").
+
+### Lists
+
+From [language-proposals.md](../language-proposals.md#3-lists).
+
+| | |
+| --- | --- |
+| Create | `set basket to an empty list`, then `add "milk" to basket` |
+| Display | `show basket` prints the items separated by commas: `milk, bread` |
+| Compare | Not allowed. Compare items inside `for each` |
+| Operations | `add`, `remove`, `for each`, `count of` |
+| Errors | Mixing text and numbers in one list, removing an item that isn't there, changing a list during its own loop |
+
+One kind of item per list, fixed by the first `add`. A list of lists is not allowed.
+
+### Records (later)
+
+A record groups a few named parts, like a contact or an expense.
+
+```text
+set expense to an empty record
+set item of expense to "Lunch"
+set amount of expense to 12.50
+show amount of expense
+```
+
+`of` is already the "part of" word (`count of basket`). Records are useful but they double the checker's work (each part has its own kind), so they belong after version 1. Lists of records come with them.
+
+## Mixed kinds
+
+Every mix is a check-time error with a hint:
+
+| Line | Message |
+| --- | --- |
+| `set total to price + "5"` | Only numbers can be added. Remove the quotes around 5. |
+| `if answer is "15"` (answer is a number) | Compare a number with a number. Remove the quotes. |
+| `add 5 to names` (a text list) | This list holds text. Put the 5 in quotes or use another list. |
+| `if done is "yes"` | `done` is yes or no. Write `if done is yes` without quotes. |
+
+The one explicit conversion, if needed later: `set age to number from answer`. It fails if the text isn't a number.
+
+## Limits and cost
+
+Each kind needs a size limit so a script can't fill memory: text length, list length (for example 100,000 items) and number size (an exact decimal holds about 28 digits). These should be friendly errors like the step limit. Numbers, text and yes/no are cheap. Lists add a loop and a memory limit. Records add the most checker work.
