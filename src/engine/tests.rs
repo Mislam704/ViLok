@@ -69,6 +69,32 @@ fn quoted_text_preserves_spaces_and_unicode() {
 }
 
 #[test]
+fn smart_delimiters_suggest_straight_quotes_before_running() {
+    for bad in [
+        "show “Hello world”",
+        "show “Hello\"",
+        "show \"Hello”",
+        "set greeting to ”Hello“",
+        "if name is “Ada”",
+        "show \"Hi” + 2",
+    ] {
+        let source = format!("ask for text as name\n\n{bad}");
+        rejects(
+            &source,
+            "Line 3: Use straight double quotes, like \"Hello\".",
+        );
+    }
+    rejects("show \"unfinished", "Close the text");
+}
+
+#[test]
+fn smart_quotes_inside_text_are_preserved() {
+    let source =
+        "set reply to \"She said “yes”\"\nif reply is \"She said “yes”\"\nshow reply\nend if";
+    assert_eq!(run(source, ""), "She said “yes”\n");
+}
+
+#[test]
 fn retries_numbers_and_accepts_zero() {
     let output = run("ask for a number as age\nshow age", "-1\n2.5\nno\n0\r\n");
     assert_eq!(output.matches("age: ").count(), 4);
