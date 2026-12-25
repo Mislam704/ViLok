@@ -142,6 +142,7 @@ function handleWorkerMessage(event) {
       setErrorFromMessage(message);
       appendTerm("term-error", message, extractErrorLine(message));
     }
+    maybeHintMarkdownFences(els.codeEditor.value);
     renderEditor();
     return;
   }
@@ -156,8 +157,18 @@ function handleWorkerMessage(event) {
     } else {
       setErrorFromMessage(message);
       appendTerm("term-error", message, extractErrorLine(message));
+      maybeHintMarkdownFences(els.codeEditor.value);
     }
     renderEditor();
+  }
+}
+
+function maybeHintMarkdownFences(source) {
+  if (/^\s*```/m.test(source)) {
+    appendTerm(
+      "term-status",
+      "Tip: This code contains Markdown code fences (```). Remove those lines if you pasted from an AI chat."
+    );
   }
 }
 
@@ -711,14 +722,27 @@ function init() {
   renderAiPanel();
   wireEvents();
 
-  const savedDraft = els.autosaveToggle.checked ? localStorage.getItem(STORAGE_KEYS.draft) : null;
-  if (savedDraft) {
-    els.codeEditor.value = savedDraft;
-    els.inputLines.value = EXAMPLES[0].defaultInput;
-    renderEditor();
-    appendTerm("term-status", "Restored your saved draft. Click Run to execute.");
+  const params = new URLSearchParams(window.location.search);
+  const reqExampleId = params.get("example");
+  const reqLessonId = Number(params.get("lesson"));
+  const requestedExample = reqExampleId ? EXAMPLES.find((e) => e.id === reqExampleId) : null;
+  const requestedLesson = Number.isInteger(reqLessonId) ? LESSONS.find((l) => l.id === reqLessonId) : null;
+
+  if (requestedExample) {
+    els.exampleSelect.value = requestedExample.id;
+    loadCodeIntoEditor(requestedExample, true);
+  } else if (requestedLesson) {
+    loadCodeIntoEditor(requestedLesson, true);
   } else {
-    loadCodeIntoEditor(EXAMPLES[0], true);
+    const savedDraft = els.autosaveToggle.checked ? localStorage.getItem(STORAGE_KEYS.draft) : null;
+    if (savedDraft) {
+      els.codeEditor.value = savedDraft;
+      els.inputLines.value = EXAMPLES[0].defaultInput;
+      renderEditor();
+      appendTerm("term-status", "Restored your saved draft. Click Run to execute.");
+    } else {
+      loadCodeIntoEditor(EXAMPLES[0], true);
+    }
   }
 
   spawnWorker();
