@@ -224,3 +224,63 @@ fn names_the_right_word_for_common_slips() {
     rejects("set x to 1 + 2 + 3", "Add two values at a time.");
     rejects("show \"Total \" + 1", "use two 'show' lines");
 }
+
+#[test]
+fn accepts_one_million_steps_and_stops_before_the_next() {
+    let accepted = check("repeat 1000000 times\nend repeat").unwrap();
+    assert!(accepted.run(&mut &b""[..], &mut Vec::new()).is_ok());
+
+    let rejected = check("repeat 1000001 times\nend repeat").unwrap();
+    assert!(
+        rejected
+            .run(&mut &b""[..], &mut Vec::new())
+            .unwrap_err()
+            .contains("one million")
+    );
+}
+
+#[test]
+fn accepts_exactly_32_nested_blocks() {
+    let mut source = "repeat 0 times\n".repeat(32);
+    source.push_str(&"end repeat\n".repeat(32));
+    assert_eq!(run(&source, ""), "");
+}
+
+#[test]
+fn addition_handles_zero_and_the_largest_number() {
+    assert_eq!(
+        run(
+            "show 0 + 0\nset largest to 9223372036854775807\nshow largest + 0",
+            ""
+        ),
+        "0\n9223372036854775807\n"
+    );
+}
+
+#[test]
+fn nested_choices_preserve_values_set_on_every_path() {
+    let source = "set flag to 1\nif flag is 1\nif flag is 1\nset kept to 2\notherwise\nset kept to 3\nend if\notherwise\nset kept to 4\nend if\nshow kept";
+    assert_eq!(run(source, ""), "2\n");
+}
+
+#[test]
+fn closed_output_writer_returns_an_error_instead_of_panicking() {
+    struct ClosedOutput;
+
+    impl std::io::Write for ClosedOutput {
+        fn write(&mut self, _: &[u8]) -> std::io::Result<usize> {
+            Err(std::io::ErrorKind::BrokenPipe.into())
+        }
+
+        fn flush(&mut self) -> std::io::Result<()> {
+            Err(std::io::ErrorKind::BrokenPipe.into())
+        }
+    }
+
+    let error = check("show \"hello\"")
+        .unwrap()
+        .run(&mut &b""[..], &mut ClosedOutput)
+        .unwrap_err();
+    assert!(error.contains("Line 1"));
+    assert!(error.contains("Could not show the result"));
+}
