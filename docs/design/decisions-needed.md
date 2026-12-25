@@ -1,0 +1,105 @@
+# Decisions needed from Sajid
+
+The 15 questions that matter most, in the order that unblocks interpreter work. Each has a recommendation, but none is decided until it's recorded in [decisions.md](../decisions.md). Numbers 1 to 7 are small parser changes that could ship together as 0.3.
+
+### 1. Comparison words
+
+- **Question:** How do people write greater than, less than and not equal?
+- **Why:** The most common next step after `if age is 18`.
+- **Recommended:** `is not`, `is more than`, `is less than`, `is at least`, `is at most`. Example: `if score is at least 50`.
+- **Alternative:** `>`, `<`, `>=`, `<=`, `!=`. Shorter and familiar to programmers, but beginners mix up the direction and AI will mix in `==`.
+- **Build:** Small. Number-only for the ordering words.
+
+### 2. Joining conditions
+
+- **Question:** Can a condition use `and` and `or`, and can one line mix them?
+- **Recommended:** Either word, not both on one line, with a full comparison on each side. Example: `if age is at least 13 and age is at most 19`.
+- **Alternative:** Allow mixing with brackets. More power, but English doesn't say which part comes first.
+- **Build:** Small.
+
+### 3. Maths signs
+
+- **Question:** Which signs for subtract, multiply and divide, and what about order?
+- **Recommended:** `-`, `*`, `/`. A line with different signs needs brackets. Example: `set total to price + (price * tax)`.
+- **Alternative:** Words (`minus`, `times`, `divided by`). `times` clashes with `repeat 3 times`. Or normal maths order without brackets, which few people remember.
+- **Build:** Small. Overflow checks as for `+` today.
+
+### 4. Negative numbers
+
+- **Recommended:** A minus stuck to the number (`-3`) is negative; with spaces it subtracts. `ask for a number` accepts negatives.
+- **Alternative:** Only allow negatives as results (`0 - 3`). Simpler to build, odd to read.
+- **Build:** Small.
+
+### 5. Name rules
+
+- **Question:** Should names be lowercase, allow `_`, and exclude command words?
+- **Why:** Today `Price` and `price` are different names, and `set show to 5` works.
+- **Recommended:** Lowercase letters with `_` between them (`add_tax`). Every command and joining word reserved.
+- **Alternative:** Keep capitals but refuse two names that differ only in capitals.
+- **Build:** Small. Breaks rare 0.2 programs, so the checker should explain.
+
+### 6. Joining a label and a value
+
+- **Recommended:** `with` joins values into text with one space, in `show` and `set`. Example: `show "Total:" with total`.
+- **Alternative:** Allow `+` on text. Breaks the decided "no mixing" rule and confuses `+`.
+- **Build:** Small.
+
+### 7. Notes
+
+- **Recommended:** A line starting with `note`. Example: `note Moves photos out of Downloads.`
+- **Alternative:** `#`, which AI already writes, but it doesn't start with a word.
+- **Build:** Tiny.
+
+### 8. Decimals
+
+- **Question:** One number kind with exact decimals, or whole numbers only in version 1?
+- **Why:** Money is a common first program.
+- **Recommended:** One kind, stored exactly, so `0.1 + 0.2` is `0.3`. Example: `set price to 2.50`.
+- **Alternative:** Whole numbers only (cents), or floating point, which shows `0.30000000000000004`.
+- **Build:** Medium. Needs a dependency such as `rust_decimal`, which is yours to approve.
+
+### 9. Division
+
+- **Recommended:** Division keeps 10 places. `round x to 2 places` rounds. Dividing by zero stops with a message naming the zero.
+- **Alternative:** Whole-number division with a remainder. Surprising for money.
+- **Build:** Small once decimals exist.
+
+### 10. Lists
+
+- **Recommended:** `set basket to an empty list`, `add "milk" to basket`, `remove "milk" from basket`, `for each item in basket` ... `end for`, `count of basket`. One kind of item per list.
+- **Alternative:** Literal lists like `a list of "milk", "bread"`. Shorter for fixed lists but adds commas and a second way to build one.
+- **Build:** Medium. Needs a size limit.
+
+### 11. Handling a failure
+
+- **Recommended:** `try` ... `otherwise` ... `end try`, with `otherwise` required. Example in [error handling](error-handling.md).
+- **Alternative:** A suffix such as `move file to "Pictures" or skip`. Shorter, but easy to miss when reading.
+- **Build:** Medium.
+- **Security:** Can't catch check-time mistakes, first-run refusals or the step limit.
+
+### 12. File permission verbs
+
+- **Question:** Separate reading, creating, changing, moving and deleting, or fewer?
+- **Recommended:** All five. Example: `allow deleting files in "Downloads/old"`.
+- **Alternative:** Three (reading, adding, removing). Shorter, but "removing" hides whether a file is moved or gone.
+- **Security:** More verbs means the approval screen can mark exactly what's irreversible.
+
+### 13. File types
+
+- **Recommended:** `if kind of file is "picture"`. It reuses `is` with text.
+- **Alternative:** `if file is a picture` from the sketch. Reads well but needs type words in the grammar.
+- **Build:** Small either way. Needs a fixed list of kinds.
+
+### 14. Secrets
+
+- **Recommended:** `allow using secret "weather_key" for "weather.example.com"`. The secret is only ever sent to that site and can't be shown.
+- **Alternative:** `allow using secret "weather_key"` with no site. Simpler, but a program could send it anywhere it's allowed to send.
+- **Security:** Tying a secret to a site stops a leaked key going to the wrong place.
+
+### 15. Window wording
+
+- **Recommended:** `window` ... `end window` using `show` for text and `ask` for boxes, `button "Add"`, and `when "Add" is pressed` ... `end when`. See [desktop apps](desktop-apps.md).
+- **Alternative:** New words for boxes (`box for text as name`). Clearer that it doesn't wait, but more to learn.
+- **Build:** High. Needs a GUI library, which is yours to choose.
+
+Next after these: task wording (`task`, `using`, `give back`, `do`) and the yes/no values.
