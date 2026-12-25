@@ -1,6 +1,6 @@
 # ViLok design documents
 
-Everything in this folder is a **proposal** waiting for Sajid, except what [decisions.md](../decisions.md) records as approved (0.3 wording, approved 2026-12-26). What's decided lives only in [decisions.md](../decisions.md). What works today is in [specification.md](../specification.md) and the one-page [guide](../guide.md).
+Everything in this folder is a **proposal** waiting for Sajid, except what [decisions.md](../decisions.md) records as approved (including the 0.3 wording and later arithmetic). What's decided lives only in [decisions.md](../decisions.md). What works today is in [specification.md](../specification.md) and the one-page [guide](../guide.md).
 
 ## Start here
 
@@ -12,6 +12,8 @@ Everything in this folder is a **proposal** waiting for Sajid, except what [deci
 | Document | What it covers |
 | --- | --- |
 | [Language consistency](language-consistency.md) | Where today's wording and earlier proposals disagree, and fixes |
+| [Input sizes](input-limits.md) | Configurable budgets, UTF-8 and oversized answers |
+| [Arithmetic](arithmetic.md) | Approved operations, rounding, money and zero divisors |
 | [Data model](data-model.md) | Numbers, text, yes/no, lists, records |
 | [Program structure](program-structure.md) | Notes, tasks, private names, several files, add-ons |
 | [Error handling](error-handling.md) | Message shape, `try` / `otherwise`, when to retry |
@@ -19,7 +21,7 @@ Everything in this folder is a **proposal** waiting for Sajid, except what [deci
 | [Desktop apps](desktop-apps.md) | Windows, boxes, buttons, `when` |
 | [AI generation rules](ai-generation-rules.md) | Rules, common mistakes and evaluation tasks for AI-written ViLok |
 | [Roadmap](language-roadmap.md) | Feature scores and build order |
-| [Decisions needed](decisions-needed.md) | The 15 most important open questions |
+| [Decisions needed](decisions-needed.md) | Questions and recorded outcomes |
 | [Build plan for 0.3](build-0.3.md) | Exact grammar, rules, messages and tests if decisions 1 to 7 are approved |
 
 Earlier work: [beginner review](../beginner-review.md) and [language proposals](../language-proposals.md). Where these documents differ, the newer one in this folder wins: `with` replaces the review's `show ... and ...`, and names may use `_`.

@@ -22,7 +22,7 @@ One kind, `number`. Whole numbers, negatives (`-3`) and decimals (`2.50`) are al
 | Operations | `+ - * /`, `round ... to 2 places` |
 | Errors | Dividing by zero, a result too large, `2.5.1`, `1,000` (comma) |
 
-Stored as an exact decimal, not floating point, so `0.1 + 0.2` is `0.3` and money adds up. Division keeps 10 places. An exact decimal type needs a small dependency such as `rust_decimal`; adding it is Sajid's call.
+Stored as an exact decimal, not floating point, so `0.1 + 0.2` is `0.3` and money adds up. Division rounds to at most 10 places by default, with ties away from zero. See the [arithmetic decision](../decisions.md#decimal-arithmetic). An exact decimal type needs a small dependency such as `rust_decimal`; adding it is Sajid's call.
 
 `ask for a number` would accept `-3` and `2.50`. Whether to keep a whole-number-only prompt is in [decisions needed](decisions-needed.md).
 

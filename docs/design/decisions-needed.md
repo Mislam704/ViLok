@@ -2,7 +2,7 @@
 
 The 15 questions that matter most, in the order that unblocks interpreter work. Each has a recommendation, but none is decided until it's recorded in [decisions.md](../decisions.md).
 
-**Questions 1 to 7 were approved on 2026-12-26** and are recorded in decisions.md. They're kept below for the reasoning. Questions 8 to 15 are still open.
+**Questions 1 to 7 were approved on 2026-12-26** and are recorded in decisions.md. They're kept below for the reasoning. Questions 8 and 9 were resolved for [a later release](../decisions.md#decimal-arithmetic). Question 12 was [resolved for files](../decisions.md#file-access). Questions 10, 11 and 13 to 15 remain open.
 
 ### 1. Comparison words
 
@@ -52,7 +52,7 @@ The 15 questions that matter most, in the order that unblocks interpreter work. 
 - **Alternative:** `#`, which AI already writes, but it doesn't start with a word.
 - **Build:** Tiny.
 
-### 8. Decimals
+### 8. Decimals (decided)
 
 - **Question:** One number kind with exact decimals, or whole numbers only in version 1?
 - **Why:** Money is a common first program.
@@ -60,9 +60,9 @@ The 15 questions that matter most, in the order that unblocks interpreter work. 
 - **Alternative:** Whole numbers only (cents), or floating point, which shows `0.30000000000000004`.
 - **Build:** Medium. Needs a dependency such as `rust_decimal`, which is yours to approve.
 
-### 9. Division
+### 9. Division (decided)
 
-- **Recommended:** Division keeps 10 places. `round x to 2 places` rounds. Dividing by zero stops with a message naming the zero.
+- **Recommended:** Division rounds to at most 10 places by default. It and `round x to 2 places` round ties away from zero. Dividing by zero stops with a message naming the zero.
 - **Alternative:** Whole-number division with a remainder. Surprising for money.
 - **Build:** Small once decimals exist.
 
@@ -79,7 +79,7 @@ The 15 questions that matter most, in the order that unblocks interpreter work. 
 - **Build:** Medium.
 - **Security:** Can't catch check-time mistakes, first-run refusals or the step limit.
 
-### 12. File permission verbs
+### 12. File permission verbs (decided)
 
 - **Question:** Separate reading, creating, changing, moving and deleting, or fewer?
 - **Recommended:** All five. Example: `allow deleting files in "Downloads/old"`.

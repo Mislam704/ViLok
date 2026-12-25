@@ -1,6 +1,6 @@
 # Permission language
 
-Proposal, not decided. Nothing here is built, and file and network commands stay disabled until Sajid approves the wording and the checks are tested (issue #7).
+The file permission flow for [issue #7](https://github.com/sazid63/ViLok/issues/7) is [decided](../decisions.md#file-access). File and network commands remain disabled. Examples show the design for a future runner. Website, secret, add-on and saved approval details beyond the recorded decisions remain proposals.
 
 ## Decided rules this builds on
 
@@ -25,13 +25,13 @@ Every `allow` line goes at the top of the program, before any other command, so 
 | Send data to a website | `allow sending to "forms.example.com"` |
 | Use a secret | `allow using secret "weather_key" for "weather.example.com"` |
 
-Why five file verbs: each answers a different "what could go wrong" question, and the approval screen can show the scary ones in red. Moving names both folders, because it removes from one and adds to another. Whether to merge some of these (the open question "reading, adding and removing") is in [decisions needed](decisions-needed.md).
+Each verb grants one action. Creating cannot replace an existing file. Moving names both folders and grants no separate read or delete right. Replacing a destination also requires changing permission and an overwrite confirmation. A move that would overwrite a file must appear as such in the prompt. A move grant alone cannot replace the destination.
 
 Folder rules:
 
-- A folder name like `"Downloads"` means that folder in the person's home folder, on every platform.
-- A folder includes everything inside it. `"Downloads/old"` narrows it.
-- `..`, `~` and links that lead outside the folder are refused. ViLok checks the real location of every file before touching it.
+- A name like `"Downloads"` defaults to a folder under the person's home. The user may explicitly choose another root, including an external drive, in the runner. Always show the resolved locations before approval. A script cannot choose a wider location on its own.
+- Grants include descendants. `"Downloads/old"` narrows the scope. Check real path components, including the parent of a new file, for every operation. A matching name prefix is insufficient.
+- Refuse parent traversal, home shortcuts and absolute paths supplied in place of a scoped name. Check both ends of a move. Use operating system handles anchored in the approved folders. If a link, mount or folder swap makes the target uncertain, stop before reading or writing. Recheck after user prompts. Never fall back to an unchecked path.
 - `everywhere` is the only broad form: `allow reading files everywhere`.
 
 Secrets:
@@ -54,9 +54,9 @@ Allow this? [yes / no]
 ```
 
 - Shown by `vilok run` before any step runs. `vilok check` prints the same list without asking, so a person can review an AI-written program first.
-- Approval is remembered for that exact program. If the file changes, ViLok asks again and marks new lines as new.
+- For the first implementation, a grant lasts one run. If remembering approvals is added later, changing the program, permissions or resolved folders must require fresh approval.
 - `no` means nothing runs.
-- `vilok forget tidy.vilok` removes a saved approval. `vilok approvals` lists them.
+- Possible future controls for saved approvals are `vilok forget tidy.vilok` and `vilok approvals`.
 
 ## Broad access
 
@@ -80,10 +80,27 @@ It won't go to the bin. It can't be undone.
 [yes] [no] [yes to all deletes this run]
 ```
 
-- The message names the exact file or site and says plainly whether it can be undone.
+- For overwrite and deletion, the message names the exact file. For sending data, it names the site. It identifies the action and says plainly whether it can be undone.
 - "Yes to all" covers only the same kind of step in the same folder, and only until the run ends.
-- `no` fails that step. Without `try`, the program stops and reports what was done. With `try`, it skips that file.
-- If the program is run with no person to answer (for example from a schedule), risky steps fail rather than going ahead.
+- Refusal stops the step before any change. Report prior work. The proposed `try` syntax is separate work and cannot grant permission.
+- Ask through a trusted runner prompt, separate from program input. Piped answers cannot grant permission. Refuse if the prompt is cancelled, input ends or the run is unattended. Never treat silence as approval.
+
+## Checks before enabling any file command
+
+| Case | Required outcome |
+| --- | --- |
+| Windows | Reject a different drive, UNC or device path, alternate data stream, or junction out of scope. A drive chosen as its own root needs its own grant. |
+| macOS | Reject a link to an unapproved volume. Respect the actual volume's case and Unicode rules when identifying the folder. |
+| Linux | Reject links and mount crossings outside the grant, including a directory swapped while a prompt is open. |
+| All platforms | Reject an undeclared action, a sibling such as `Reports-old` for a `Reports` grant, and a move with only one end approved. Check that no file changed. |
+| Refusal | Initial refusal runs nothing. A later refusal keeps completed work. A batch confirmation must not cross actions, roots, source/destination pairs or runs. |
+
+Example messages for the future runner:
+
+- “You declined file access. No steps ran.”
+- “Line 6: This file is outside the approved Reports folder. Nothing was written.”
+- “Line 9: You declined to replace April.txt. The original is unchanged. Two earlier files were created.”
+- “Line 12: Deleting a file needs your confirmation. Run this program interactively.”
 
 ## Add-ons
 
@@ -97,7 +114,5 @@ Each line reads aloud as a sentence, starts with a verb like every command, and 
 
 ## Open for Sajid
 
-- Whether the five file verbs stay separate.
 - Whether deleting goes to the bin by default.
-- What a folder name means when it isn't in the home folder (full paths, other drives).
-- Whether a schedule or other unattended run can ever pre-approve risky steps.
+- Whether to support saved grants after the first implementation.

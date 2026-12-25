@@ -22,10 +22,10 @@ Use the [ViLok board](https://github.com/users/sazid63/projects/2/views/1) and l
 
 ## Waiting on Sajid
 
-- The remaining version 1 wording, including permissions, file types and windows. The original [command draft](https://claude.ai/artifact/8jsLoR9ZGT3yhFmfWFFcMq) and four proposed programs are separate from this preview. The original draft files were stored in the Claude project under vilok-v1.
-- Whether file permissions should separate reading, adding and removing, and whether the wording should be `if kind of photo is "picture"`.
+- The remaining version 1 wording, including site and secret permissions, file types and windows. The original [command draft](https://claude.ai/artifact/8jsLoR9ZGT3yhFmfWFFcMq) and four proposed programs are separate from this preview. The original draft files were stored in the Claude project under vilok-v1.
+- Whether the file type check should be `if kind of photo is "picture"`.
 - Which GPL version to use.
-- Language questions 8 to 15 in [decisions-needed.md](design/decisions-needed.md). Questions 1 to 7 were approved on 2026-12-26.
+- Language questions 10, 11 and 13 to 15 in [decisions-needed.md](design/decisions-needed.md). Questions 1 to 7 are for 0.3. Questions 8 and 9 are [decided for later](design/arithmetic.md).
 
 ## Work outside main
 
@@ -34,10 +34,12 @@ Use the [ViLok board](https://github.com/users/sazid63/projects/2/views/1) and l
 
 ## Next
 
+- Measure the [input budget test profile](design/input-limits.md) before choosing runner defaults. No fixed language-wide input size was adopted.
+
 - Build 0.3 from [build-0.3.md](design/build-0.3.md), in its four suggested pull requests. The wording is approved.
 - Try the quiz and shopping program with first-time users. Check whether they can change the question and fix a mistake using the error message.
-- Confirm the next commands with Sajid. More arithmetic and lists would help build useful scripts.
-- Build and test permission checks before enabling any script access to files or the internet. Simple windows are still planned.
+- Settle decimal storage and formatting before implementing division after 0.3. Lists are still a proposal.
+- Build and test the [five file permissions](design/permission-language.md) from question 12 before enabling file commands. Internet access also needs separate checks. Simple windows are still planned.
 
 ## Current limits
 

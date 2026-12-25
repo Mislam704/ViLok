@@ -89,10 +89,31 @@ show moved
 - Why: These are small wording choices with no new dependencies, and they unblock most beginner programs.
 - What was ruled out: Symbol comparisons (`>`, `==`), mixing `and` with `or`, normal maths order without brackets, word maths (`minus`, `times`), `+` on text, `#` for notes, and capital letters in names.
 
+### Input size policy
+
+- Date: 2026-12-26
+- Decision: Sajid declined fixed language-wide input limits. The [input design](design/input-limits.md) separates program size from host resources. The runner can set adjustable budgets for source, one answer and all answers. Stop on excess without truncation. Default values still need measurements.
+- Why: A larger project should be able to move to a more capable host without rewriting its code.
+- What was ruled out: A permanent 1 MiB program ceiling, silent truncation and allowing a script to override the host.
+
+### Decimal arithmetic
+
+- Date: 2026-12-26
+- Decision: Sajid delegated questions 8 and 9. For a release after 0.3, use one number type with exact base-ten literals, addition, subtraction and multiplication within its supported range. Use `/` for division. Round quotients to at most ten decimal places by default. Use `round x to 2 places` for explicit rounding. Ties go away from zero in both operations. Division by zero stops before assigning the result.
+- Why: This gives predictable money calculations and a useful answer to `7 / 2`. See [examples and trade-offs](design/arithmetic.md).
+- What was ruled out: Silent whole-number division, binary floating point for money and adding decimal dependencies to 0.3. Storage choices and display formatting remain open.
+
+### File access
+
+- Date: 2026-12-26
+- Decision: Sajid delegated question 12. Adopt separate reading, creating, changing, moving and deleting grants. The first implementation will use per-run approval. Default to home subfolders and let the user explicitly choose another root. Enforce each grant on actual targets, including both ends of moves. Keep the existing separate warning for `everywhere`. Require trusted confirmation for risky actions and refuse those actions when unattended.
+- Why: Moving and deleting have different consequences. Users can work on external drives without giving scripts access to unrelated folders.
+- What was ruled out: Merging moves and deletes into “removing”, silent overwrites and approval through scripted input. [The permission flow](design/permission-language.md) must be tested before file commands are enabled.
+
 ## Open questions
 
 - The full list of commands in version 1. A draft exists and is waiting for Sajid's approval: https://claude.ai/artifact/8jsLoR9ZGT3yhFmfWFFcMq
-- The exact wording of permissions. A draft exists and is waiting for Sajid's approval.
+- The remaining permission details include saved grants, deletion recovery, websites and secrets.
 - How a program describes a window and its buttons. A draft exists and is waiting for Sajid's approval.
 - Which GPL version to use
 
